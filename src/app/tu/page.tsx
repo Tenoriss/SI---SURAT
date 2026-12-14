@@ -42,13 +42,13 @@ export default async function DashboardTU() {
           Kepala Sekolah, lalu arsipkan surat yang sudah selesai.
         </p>
         <div className="hero-aksi">
-          <Link href="/tu/permohonan" className="btn-emas">
+          <Link prefetch={null} unstable_dynamicOnHover href="/tu/permohonan" className="btn-emas">
             <Ikon nama="dokumen" size={16} /> Permohonan masuk
           </Link>
-          <Link href="/tu/konsep" className="btn-emas">
+          <Link prefetch={null} unstable_dynamicOnHover href="/tu/konsep" className="btn-emas">
             <Ikon nama="pensil" size={16} /> Buat konsep surat
           </Link>
-          <Link href="/tu/backup" className="btn-emas">
+          <Link prefetch={null} unstable_dynamicOnHover href="/tu/backup" className="btn-emas">
             <Ikon nama="db" size={16} /> Backup arsip
           </Link>
         </div>
@@ -116,10 +116,10 @@ export default async function DashboardTU() {
             </ul>
           )}
           <div className="mt-4 flex flex-wrap gap-2">
-            <Link href="/tu/permohonan" className="btn">
+            <Link prefetch={null} unstable_dynamicOnHover href="/tu/permohonan" className="btn">
               Verifikasi permohonan
             </Link>
-            <Link href="/tu/konsep" className="btn">
+            <Link prefetch={null} unstable_dynamicOnHover href="/tu/konsep" className="btn">
               Konsep surat
             </Link>
           </div>

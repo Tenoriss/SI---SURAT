@@ -36,10 +36,10 @@ export default async function DashboardKepsek() {
           kembalikan untuk diperbaiki.
         </p>
         <div className="hero-aksi">
-          <Link href="/kepsek/persetujuan" className="btn-emas">
+          <Link prefetch={null} unstable_dynamicOnHover href="/kepsek/persetujuan" className="btn-emas">
             <Ikon nama="centang" size={16} /> Periksa surat
           </Link>
-          <Link href="/kepsek/arsip" className="btn-emas">
+          <Link prefetch={null} unstable_dynamicOnHover href="/kepsek/arsip" className="btn-emas">
             <Ikon nama="cari" size={16} /> Cari arsip
           </Link>
         </div>
@@ -112,7 +112,7 @@ export default async function DashboardKepsek() {
               ))}
             </ul>
           )}
-          <Link href="/kepsek/persetujuan" className="btn mt-4 inline-flex">
+          <Link prefetch={null} unstable_dynamicOnHover href="/kepsek/persetujuan" className="btn mt-4 inline-flex">
             Buka halaman pemeriksaan →
           </Link>
         </div>

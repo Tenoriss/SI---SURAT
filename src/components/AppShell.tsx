@@ -242,6 +242,8 @@ export default function AppShell({
             <Link
               key={item.href}
               href={item.href}
+              prefetch={null}
+              unstable_dynamicOnHover
               onClick={() => setBuka(false)}
               className={`nav-item ${aktif ? "nav-on" : ""}`}
             >

@@ -35,10 +35,10 @@ export default async function DashboardPemohon() {
           surat yang sudah selesai.
         </p>
         <div className="hero-aksi">
-          <Link href="/pemohon/ajukan" className="btn-emas">
+          <Link prefetch={null} unstable_dynamicOnHover href="/pemohon/ajukan" className="btn-emas">
             <Ikon nama="tambah" size={16} /> Ajukan permohonan
           </Link>
-          <Link href="/pemohon/salinan" className="btn-emas">
+          <Link prefetch={null} unstable_dynamicOnHover href="/pemohon/salinan" className="btn-emas">
             <Ikon nama="folder" size={16} /> Lihat surat saya
           </Link>
         </div>
@@ -93,7 +93,7 @@ export default async function DashboardPemohon() {
               judul="Belum ada aktivitas"
               pesan="Ajukan surat pertama Anda untuk memulai."
               aksi={
-                <Link href="/pemohon/ajukan" className="btn-utama mt-2">
+                <Link prefetch={null} unstable_dynamicOnHover href="/pemohon/ajukan" className="btn-utama mt-2">
                   Ajukan Surat
                 </Link>
               }

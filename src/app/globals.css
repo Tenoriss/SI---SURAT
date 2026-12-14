@@ -319,7 +319,7 @@
     top: -40px;
     width: 280px;
     height: 280px;
-    background: url("/hero-pattern.png") center / contain no-repeat;
+    background: url("/hero-pattern.webp") center / contain no-repeat;
     opacity: 0.5;
     pointer-events: none;
   }
