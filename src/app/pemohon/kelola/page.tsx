@@ -1,0 +1,27 @@
+import { redirect } from "next/navigation";
+import KelolaTabel from "./KelolaTabel";
+import { Judul } from "@/components/ui";
+import { getCurrentUser } from "@/lib/auth";
+import { listJenisSurat, listPermohonanByUser } from "@/lib/db";
+
+export const metadata = { title: "Kelola Permohonan" };
+
+export default async function HalamanKelola() {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+
+  const [permohonan, jenis] = await Promise.all([
+    listPermohonanByUser(user.id),
+    listJenisSurat(),
+  ]);
+
+  return (
+    <div>
+      <Judul
+        teks="Kelola Permohonan"
+        deskripsi="Ubah pengajuan selama masih berstatus Menunggu Verifikasi, lihat alasan penolakan, atau buka salinan surat yang sudah terbit."
+      />
+      <KelolaTabel permohonan={permohonan} jenis={jenis} />
+    </div>
+  );
+}

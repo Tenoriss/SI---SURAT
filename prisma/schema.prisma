@@ -1,0 +1,128 @@
+// ─── SI-SURAT · Prisma Schema ──────────────────────────────────────────────
+// Sistem Informasi Pengelolaan & Pengarsipan Surat Sekolah
+// Database: Supabase (PostgreSQL) via Prisma ORM
+//   DATABASE_URL → pooler port 6543 (pgbouncer) untuk runtime
+//   DIRECT_URL   → koneksi langsung port 5432 untuk migrasi
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  PEMOHON
+  TU
+  KEPSEK
+}
+
+enum StatusPermohonan {
+  MENUNGGU_VERIFIKASI
+  DITOLAK
+  DIPROSES_TU
+  SELESAI
+}
+
+enum StatusPersetujuan {
+  DRAFT
+  MENUNGGU_KEPSEK
+  REVISI
+  DISETUJUI
+}
+
+enum StatusBackup {
+  BERHASIL
+  GAGAL
+}
+
+/// Pengguna sistem: Pemohon, Tata Usaha, Kepala Sekolah
+model User {
+  id             String   @id @default(cuid())
+  namaLengkap    String
+  username       String   @unique
+  email          String   @unique
+  password       String // bcrypt hash
+  role           Role
+  nomorIdentitas String? // NISN / NIP / NIK
+  createdAt      DateTime @default(now())
+
+  permohonan       Permohonan[]
+  suratDibuat     Surat[]        @relation("SuratCreatedBy")
+  suratDisetujui  Surat[]        @relation("SuratApprovedBy")
+  arsip           ArsipSurat[]   @relation("ArsipBy")
+  riwayatBackup   RiwayatBackup[] @relation("BackupBy")
+}
+
+/// Jenis surat beserta template konsep yang dimuat otomatis oleh TU
+model JenisSurat {
+  id              String       @id @default(cuid())
+  kodeSurat       String       @unique // contoh: "421.3"
+  namaJenis       String // contoh: "Surat Keterangan Aktif Siswa"
+  templateKonsep  String       @db.Text
+  permohonan      Permohonan[]
+}
+
+/// Pengajuan surat dari Pemohon
+model Permohonan {
+  id                   String            @id @default(cuid())
+  userId               String
+  user                 User              @relation(fields: [userId], references: [id])
+  jenisSuratId         String
+  jenisSurat           JenisSurat        @relation(fields: [jenisSuratId], references: [id])
+  perihal              String
+  keteranganKeperluan  String            @db.Text
+  filePersyaratan      String? // URL Supabase Storage (bucket: persyaratan-surat)
+  status               StatusPermohonan  @default(MENUNGGU_VERIFIKASI)
+  catatanPenolakan     String?
+  surat                Surat?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+}
+
+/// Konsep / surat resmi yang dibuat TU dan disetujui Kepsek
+model Surat {
+  id                  String            @id @default(cuid())
+  permohonanId        String            @unique
+  permohonan          Permohonan        @relation(fields: [permohonanId], references: [id])
+  nomorUrut           Int?
+  nomorSurat          String?           @unique // format: 001/421.3/SMK-YS/XII/2026
+  isiSurat            String            @db.Text
+  statusPersetujuan   StatusPersetujuan @default(DRAFT)
+  catatanRevisi       String?
+  fileSalinanDigital  String?
+  tanggalDisetujui   DateTime?
+  createdById         String
+  createdBy           User              @relation("SuratCreatedBy", fields: [createdById], references: [id])
+  approvedById        String?
+  approvedBy          User?             @relation("SuratApprovedBy", fields: [approvedById], references: [id])
+  arsip               ArsipSurat?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+}
+
+/// Arsip digital surat bertanda tangan/stempel (bucket: arsip-surat)
+model ArsipSurat {
+  id                String   @id @default(cuid())
+  suratId           String   @unique
+  surat             Surat    @relation(fields: [suratId], references: [id])
+  kataKunci         String
+  fileScanArsip     String // URL Supabase Storage
+  tanggalArsip      DateTime @default(now())
+  diarsipkanoleh    String
+  diarsipkanolehUser User    @relation("ArsipBy", fields: [diarsipkanoleh], references: [id])
+}
+
+/// Log riwayat ekspor backup data (.json)
+model RiwayatBackup {
+  id              String       @id @default(cuid())
+  namaFileBackup  String
+  ukuranFile      Int // byte
+  status          StatusBackup
+  dibuatoleh      String
+  dibuatolehUser  User         @relation("BackupBy", fields: [dibuatoleh], references: [id])
+  createdAt       DateTime     @default(now())
+}
