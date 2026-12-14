@@ -1,0 +1,15 @@
+import { redirect } from "next/navigation";
+import type { ReactNode } from "react";
+import AppShell from "@/components/AppShell";
+import { getCurrentUser, roleHome } from "@/lib/auth";
+
+export default async function LayoutTU({ children }: { children: ReactNode }) {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  if (user.role !== "TU") redirect(roleHome(user.role));
+  return (
+    <AppShell role={user.role} nama={user.namaLengkap} username={user.username}>
+      {children}
+    </AppShell>
+  );
+}
