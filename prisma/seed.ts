@@ -22,7 +22,7 @@ const JENIS_SURAT = [
 
 Nomor: {NOMOR_SURAT}
 
-Yang bertanda tangan di bawah ini, Kepala SMK Yos Sudarso, menerangkan bahwa:
+Yang bertanda tangan di bawah ini, Kepala SD Karitas Purwokerto, menerangkan bahwa:
 
 Nama        : {NAMA_PEMOHON}
 NISN        : {NOMOR_IDENTITAS}
@@ -32,7 +32,7 @@ adalah benar siswa aktif di sekolah kami.
 
 Surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.
 
-Jakarta, {TANGGAL}
+Purwokerto, {TANGGAL}
 Kepala Sekolah,
 
 (............................)`,
@@ -44,7 +44,7 @@ Kepala Sekolah,
 
 Nomor: {NOMOR_SURAT}
 
-Yang bertanda tangan di bawah ini, Kepala SMK Yos Sudarso, menerangkan bahwa:
+Yang bertanda tangan di bawah ini, Kepala SD Karitas Purwokerto, menerangkan bahwa:
 
 Nama        : {NAMA_PEMOHON}
 NISN        : {NOMOR_IDENTITAS}
@@ -54,7 +54,7 @@ adalah benar siswa kami yang mengajukan pindah sekolah.
 
 Surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.
 
-Jakarta, {TANGGAL}
+Purwokerto, {TANGGAL}
 Kepala Sekolah,
 
 (............................)`,
@@ -66,7 +66,7 @@ Kepala Sekolah,
 
 Nomor: {NOMOR_SURAT}
 
-Yang bertanda tangan di bawah ini, Kepala SMK Yos Sudarso, menerangkan bahwa:
+Yang bertanda tangan di bawah ini, Kepala SD Karitas Purwokerto, menerangkan bahwa:
 
 Nama        : {NAMA_PEMOHON}
 NISN        : {NOMOR_IDENTITAS}
@@ -76,7 +76,7 @@ adalah benar siswa kami dengan kelakuan baik selama menempuh pendidikan.
 
 Surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.
 
-Jakarta, {TANGGAL}
+Purwokerto, {TANGGAL}
 Kepala Sekolah,
 
 (............................)`,

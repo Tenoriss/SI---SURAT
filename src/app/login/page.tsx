@@ -5,6 +5,9 @@ import { Suspense, useState, type FormEvent } from "react";
 import { useToast } from "@/components/Toast";
 import { Ikon } from "@/components/AppShell";
 
+const NAMA_SEKOLAH =
+  process.env.NEXT_PUBLIC_SCHOOL_NAME || "SD KARITAS PURWOKERTO";
+
 const AKUN: { nilai: string; label: string; username: string; peran: string }[] = [
   { nilai: "pemohon", label: "Pemohon", username: "pemohon", peran: "Budi Santoso" },
   { nilai: "tu", label: "Tata Usaha", username: "tu", peran: "Siti Rahayu" },
@@ -65,9 +68,11 @@ function FormLogin() {
       {/* Panel visual kiri */}
       <section className="login-visual">
         <div className="login-brand">
-          <span className="login-logo">S</span>
+          <span className="login-logo">
+            <img src="/logo-karitas.png" alt="Logo SD Karitas Purwokerto" />
+          </span>
           <div>
-            <b>SMK Yos Sudarso</b>
+            <b>{NAMA_SEKOLAH}</b>
             <span>Sistem Pengelolaan Surat</span>
           </div>
         </div>
@@ -216,7 +221,7 @@ function FormLogin() {
           </div>
 
           <div className="login-address">
-            SMK Yos Sudarso · Sistem Pengelolaan &amp; Pengarsipan Surat
+            {NAMA_SEKOLAH} · Sistem Pengelolaan &amp; Pengarsipan Surat
           </div>
         </div>
       </section>

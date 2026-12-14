@@ -278,7 +278,7 @@
   }
   .tab {
     @apply flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-bold transition;
-    border-color: #e6d9b8;
+    border-color: var(--input-border);
     background: var(--putih);
     color: var(--abu);
     cursor: pointer;
@@ -390,8 +390,9 @@
     color: var(--abu);
   }
   .step .no {
-    @apply relative z-[1] grid h-[30px] w-[30px] flex-none place-items-center rounded-full border-2 bg-white text-[13px] font-extrabold;
-    border-color: #e6d9b8;
+    @apply relative z-[1] grid h-[30px] w-[30px] flex-none place-items-center rounded-full border-2 text-[13px] font-extrabold;
+    border-color: var(--input-border);
+    background: var(--putih);
     color: var(--abu);
   }
   .step:not(:last-child)::after {
@@ -436,8 +437,8 @@
   /* ── Upload dropzone ── */
   .drop {
     @apply flex cursor-pointer flex-col items-center gap-1 rounded-[14px] border-2 border-dashed px-5 py-5 text-center text-sm;
-    border-color: #d9c28a;
-    background: #fffdf3;
+    border-color: #d9c2a8;
+    background: var(--baris);
     color: var(--abu);
   }
   .drop:hover {
@@ -944,7 +945,7 @@ main {
   min-height: 100vh;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(420px, 0.92fr);
-  background: #fff;
+  background: var(--putih);
 }
 .login-visual {
   position: relative;
@@ -1054,7 +1055,7 @@ main {
   align-items: center;
   justify-content: center;
   padding: clamp(28px, 5vw, 72px);
-  background: radial-gradient(600px 300px at 100% 0, rgba(245, 196, 0, 0.16), transparent 70%), #fffdf7;
+  background: radial-gradient(600px 300px at 100% 0, rgba(245, 196, 0, 0.16), transparent 70%), var(--putih);
 }
 .login-box {
   width: min(440px, 100%);
@@ -1085,6 +1086,7 @@ main {
   margin-bottom: 7px;
   font-size: 13px;
   font-weight: 800;
+  color: var(--ink);
 }
 .login-input-wrap {
   position: relative;
@@ -1101,11 +1103,15 @@ main {
   width: 100%;
   height: 48px;
   padding: 0 15px 0 43px;
-  border: 1px solid #e6d9b8;
+  border: 1px solid var(--input-border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--putih);
   color: var(--ink);
   font-size: 14px;
+}
+.login-input::placeholder {
+  color: var(--abu);
+  opacity: 0.75;
 }
 .login-input:focus {
   outline: 3px solid rgba(245, 196, 0, 0.35);
@@ -1115,9 +1121,9 @@ main {
   width: 100%;
   height: 48px;
   padding: 0 13px;
-  border: 1px solid #e6d9b8;
+  border: 1px solid var(--input-border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--putih);
   color: var(--ink);
   font-size: 14px;
 }
@@ -1165,10 +1171,10 @@ main {
   align-items: flex-start;
   margin-top: 16px;
   padding: 12px 14px;
-  border: 1px solid #f0e2b8;
+  border: 1px solid var(--garis);
   border-radius: 12px;
-  background: #fff8dc;
-  color: #6b6258;
+  background: var(--baris);
+  color: var(--abu);
   font-size: 11px;
   line-height: 1.55;
 }
@@ -1189,13 +1195,14 @@ main {
   margin-top: 18px;
   padding: 10px 0 0;
   text-align: center;
-  color: #9a9086;
+  color: var(--abu);
+  opacity: 0.85;
   font-size: 10.5px;
   line-height: 1.5;
 }
 .login-address::before {
   content: "© 2026 ";
-  color: #b0a69c;
+  color: inherit;
 }
 @media (max-width: 900px) {
   .login-page {
@@ -1323,4 +1330,91 @@ main {
   color: var(--abu);
   font-size: 13px;
   line-height: 1.55;
+}
+
+/* ─── Perbaikan mode gelap + logo sekolah ────────────────────────────── */
+/* Tombol outline & ikon tombol tetap terbaca di latar gelap */
+.dark .btn {
+  color: #eb7283;
+  border-color: #eb7283;
+}
+.dark .btn:hover {
+  background: var(--merah);
+  color: #fff;
+}
+.dark .menu-btn {
+  color: #eb7283;
+  border-color: var(--input-border);
+  background: var(--putih);
+}
+.dark .menu-btn:hover {
+  background: var(--merah);
+  color: #fff;
+}
+.dark .badge-role {
+  background: rgba(245, 196, 0, 0.2);
+  color: #fadd5c;
+}
+.dark .tab:hover {
+  background: rgba(245, 196, 0, 0.14);
+}
+.dark .tab-on,
+.dark .tab-on:hover {
+  background: var(--merah);
+  border-color: var(--merah);
+  color: #fff;
+}
+.dark .tab b {
+  background: rgba(245, 196, 0, 0.25);
+  color: #fadd5c;
+}
+.dark .tab-on b {
+  background: var(--emas);
+  color: var(--ink);
+}
+.dark .info .ic {
+  color: #fadd5c;
+}
+.dark .login-note .ic {
+  color: #fadd5c;
+}
+.dark .login-box .welcome {
+  color: #eb7283;
+}
+.dark .login-err {
+  background: rgba(220, 38, 38, 0.18);
+  border-color: #991b1b;
+  color: #fca5a5;
+}
+.dark .login-visual::after {
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+}
+.dark .status-flow.alur .step:not(:last-child)::after {
+  background: rgba(243, 163, 173, 0.35);
+}
+.dark .step.on .no {
+  box-shadow: 0 0 0 4px rgba(245, 196, 0, 0.25);
+}
+
+/* Autofill ikut tema (mencegah kotak abu-abu bawaan browser) */
+.login-input:-webkit-autofill,
+.login-input:-webkit-autofill:hover,
+.login-input:-webkit-autofill:focus,
+.in:-webkit-autofill,
+.in:-webkit-autofill:hover,
+.in:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--putih) inset;
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  transition: background-color 9999s ease-out;
+}
+
+/* Logo sekolah di lingkaran putih (sidebar, footer, login) */
+.brand-logo img,
+.foot-logo img,
+.login-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }

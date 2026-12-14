@@ -134,7 +134,7 @@ export default function AjukanForm({ jenis }: { jenis: JenisSurat[] }) {
           id="file"
           type="file"
           accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
-          className="in file:mr-3 file:cursor-pointer file:rounded-lg file:border file:border-[#e6d9b8] file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-ink"
+          className="in file:mr-3 file:cursor-pointer file:rounded-lg file:border file:border-garis file:bg-kartu file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-ink"
           onChange={(e) => pilihFile(e.target.files?.[0] ?? null)}
           disabled={proses}
         />

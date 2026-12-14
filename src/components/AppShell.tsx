@@ -121,6 +121,12 @@ const NAV: Record<Role, NavItem[]> = {
   ],
 };
 
+const NAMA_SEKOLAH =
+  process.env.NEXT_PUBLIC_SCHOOL_NAME || "SD KARITAS PURWOKERTO";
+const ALAMAT_SEKOLAH =
+  process.env.NEXT_PUBLIC_SCHOOL_ADDRESS ||
+  "H6HW+GRF, Jl. Kom. Suprapto, Mangunjaya, Purwokerto Lor, Kec. Purwokerto Tim., Kabupaten Banyumas, Jawa Tengah 53114";
+
 const JUDUL: Record<string, string> = {
   "/pemohon": "Dashboard",
   "/pemohon/ajukan": "Ajukan Surat",
@@ -217,7 +223,9 @@ export default function AppShell({
   const sidebar = (
     <>
       <div className="brand-box">
-        <span className="brand-logo">S</span>
+        <span className="brand-logo">
+          <img src="/logo-karitas.png" alt="Logo SD Karitas Purwokerto" />
+        </span>
         <div className="min-w-0">
           <b>SI-SURAT</b>
           <span>Sistem Pengelolaan Surat</span>
@@ -259,20 +267,20 @@ export default function AppShell({
   const footer = (
     <footer className="foot">
       <div className="foot-brand">
-        <span className="foot-logo">S</span>
+        <span className="foot-logo">
+            <img src="/logo-karitas.png" alt="Logo SD Karitas Purwokerto" />
+          </span>
         <div>
-          <b>SMK Yos Sudarso</b>
+          <b>{NAMA_SEKOLAH}</b>
           <span>Sistem Pengelolaan &amp; Pengarsipan Surat · Bagian Tata Usaha</span>
         </div>
       </div>
       <div className="foot-info">
-        <span>
-          {process.env.NEXT_PUBLIC_SCHOOL_ADDRESS || "Jl. Pendidikan No. 1, Jakarta"}
-        </span>
+        <span>{ALAMAT_SEKOLAH}</span>
         <span>Penomoran otomatis · Arsip digital · Backup data</span>
       </div>
       <div className="foot-copy">
-        © {new Date().getFullYear()} SMK Yos Sudarso. Seluruh hak dilindungi.
+        © {new Date().getFullYear()} {NAMA_SEKOLAH}. Seluruh hak dilindungi.
       </div>
     </footer>
   );

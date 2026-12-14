@@ -125,7 +125,7 @@ export default function BackupPanel({
           <h3>Sumber data aktif</h3>
           <div
             className="rounded-[var(--radius-kecil)] px-4 py-3 text-sm"
-            style={{ background: "var(--emas-muda)", color: "var(--th-ink)" }}
+            style={{ background: "var(--th-bg)", color: "var(--th-ink)" }}
           >
             <b>{LABEL_MODE[mode] ?? mode}</b>
           </div>

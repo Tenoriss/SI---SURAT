@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   },
   description:
     "Sistem Informasi Pengelolaan & Pengarsipan Surat Sekolah: pengajuan, verifikasi, penomoran otomatis, persetujuan Kepsek, dan arsip digital.",
+  icons: { icon: "/logo-karitas.png" },
 };
 
 /** Terapkan tema gelap/terang tersimpan sebelum paint (hindari kedip) */

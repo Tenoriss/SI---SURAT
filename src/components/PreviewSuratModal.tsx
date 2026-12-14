@@ -39,7 +39,7 @@ export default function PreviewSuratModal({
   if (!open) return null;
 
   const sekolah =
-    process.env.NEXT_PUBLIC_SCHOOL_NAME || "SMK Yos Sudarso";
+    process.env.NEXT_PUBLIC_SCHOOL_NAME || "SD KARITAS PURWOKERTO";
   const alamatSekolah = process.env.NEXT_PUBLIC_SCHOOL_ADDRESS || "";
 
   function cetak() {

@@ -77,7 +77,7 @@ export const demoJenisSurat: JenisSurat[] = simpanGlobal("__sisurat_jenis", () =
 
 Nomor: {NOMOR_SURAT}
 
-Yang bertanda tangan di bawah ini, Kepala SMK Yos Sudarso, menerangkan bahwa:
+Yang bertanda tangan di bawah ini, Kepala SD Karitas Purwokerto, menerangkan bahwa:
 
 Nama        : {NAMA_PEMOHON}
 NISN        : {NOMOR_IDENTITAS}
@@ -87,7 +87,7 @@ adalah benar siswa aktif di sekolah kami.
 
 Surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.
 
-Jakarta, {TANGGAL}
+Purwokerto, {TANGGAL}
 Kepala Sekolah,
 
 (............................)`,
@@ -100,7 +100,7 @@ Kepala Sekolah,
 
 Nomor: {NOMOR_SURAT}
 
-Yang bertanda tangan di bawah ini, Kepala SMK Yos Sudarso, menerangkan bahwa:
+Yang bertanda tangan di bawah ini, Kepala SD Karitas Purwokerto, menerangkan bahwa:
 
 Nama        : {NAMA_PEMOHON}
 NISN        : {NOMOR_IDENTITAS}
@@ -110,7 +110,7 @@ adalah benar siswa kami yang mengajukan pindah sekolah.
 
 Surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.
 
-Jakarta, {TANGGAL}
+Purwokerto, {TANGGAL}
 Kepala Sekolah,
 
 (............................)`,
@@ -123,7 +123,7 @@ Kepala Sekolah,
 
 Nomor: {NOMOR_SURAT}
 
-Yang bertanda tangan di bawah ini, Kepala SMK Yos Sudarso, menerangkan bahwa:
+Yang bertanda tangan di bawah ini, Kepala SD Karitas Purwokerto, menerangkan bahwa:
 
 Nama        : {NAMA_PEMOHON}
 NISN        : {NOMOR_IDENTITAS}
@@ -133,7 +133,7 @@ adalah benar siswa kami dengan kelakuan baik selama menempuh pendidikan.
 
 Surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.
 
-Jakarta, {TANGGAL}
+Purwokerto, {TANGGAL}
 Kepala Sekolah,
 
 (............................)`,
@@ -190,7 +190,7 @@ export const demoSurat: Surat[] = simpanGlobal("__sisurat_surat", () => [
     nomorSurat: null,
     isiSurat: `SURAT KETERANGAN KELAKUAN BAIK
 
-Yang bertanda tangan di bawah ini, Kepala SMK Yos Sudarso, menerangkan bahwa:
+Yang bertanda tangan di bawah ini, Kepala SD Karitas Purwokerto, menerangkan bahwa:
 
 Nama        : Budi Santoso
 NISN        : 2024001234
@@ -200,7 +200,7 @@ adalah benar siswa kami dengan kelakuan baik selama menempuh pendidikan.
 
 Surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.
 
-Jakarta, 14 Desember 2026
+Purwokerto, 14 Desember 2026
 Kepala Sekolah,
 
 (............................)`,
@@ -220,7 +220,7 @@ Kepala Sekolah,
     nomorSurat: "001/422.2/SMK-YS/XII/2026",
     isiSurat: `SURAT KETERANGAN PINDAH SEKOLAH
 
-Yang bertanda tangan di bawah ini, Kepala SMK Yos Sudarso, menerangkan bahwa:
+Yang bertanda tangan di bawah ini, Kepala SD Karitas Purwokerto, menerangkan bahwa:
 
 Nama        : Budi Santoso
 NISN        : 2024001234
@@ -230,7 +230,7 @@ adalah benar siswa kami yang mengajukan pindah sekolah.
 
 Surat keterangan ini dibuat untuk dipergunakan sebagaimana mestinya.
 
-Jakarta, 6 Desember 2026
+Purwokerto, 6 Desember 2026
 Kepala Sekolah,
 
 (............................)`,
