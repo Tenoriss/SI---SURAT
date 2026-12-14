@@ -113,29 +113,25 @@ export default function VerifikasiTabel({ permohonan, surat }: Props) {
   return (
     <>
       {/* Toolbar */}
-      <div className="mb-4 flex flex-wrap items-center gap-3">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="tabs mb-4 items-center">
+        <div className="flex flex-wrap gap-2">
           {FILTER.map((f) => (
             <button
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
-                filter === f.id
-                  ? "bg-brand-600 text-white"
-                  : "border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
-              }`}
+              className={`tab ${filter === f.id ? "tab-on" : ""}`}
             >
               {f.label}
             </button>
           ))}
         </div>
         <div className="relative ml-auto w-full sm:w-64">
-          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-abu">
             <Ikon nama="cari" size={16} />
           </span>
           <input
-            className="input !pl-9"
+            className="in !pl-9"
             placeholder="Cari pemohon / perihal…"
             value={cari}
             onChange={(e) => setCari(e.target.value)}
@@ -149,64 +145,58 @@ export default function VerifikasiTabel({ permohonan, surat }: Props) {
           pesan="Tidak ada data yang cocok dengan filter atau pencarian Anda."
         />
       ) : (
-        <div className="card overflow-x-auto">
-          <table className="w-full min-w-[860px] text-left text-sm">
+        <div className="tb">
+          <table className="min-w-[860px]">
             <thead>
-              <tr className="border-b border-slate-200 text-xs uppercase text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                <th className="px-4 py-3">Pemohon</th>
-                <th className="px-4 py-3">Permohonan</th>
-                <th className="px-4 py-3">Tanggal</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3 text-right">Aksi</th>
+              <tr>
+                <th>Pemohon</th>
+                <th>Permohonan</th>
+                <th>Tanggal</th>
+                <th>Status</th>
+                <th className="text-right">Aksi</th>
               </tr>
             </thead>
             <tbody>
               {hasil.map((p) => (
-                <tr
-                  key={p.id}
-                  className="border-b border-slate-100 align-top last:border-0 dark:border-slate-800"
-                >
-                  <td className="px-4 py-3">
-                    <p className="font-medium text-slate-800 dark:text-slate-200">
-                      {p.user?.namaLengkap ?? "—"}
-                    </p>
-                    <p className="text-xs text-slate-500">
+                <tr key={p.id} className="align-top">
+                  <td>
+                    <p className="font-medium">{p.user?.namaLengkap ?? "—"}</p>
+                    <p className="text-xs text-abu">
                       @{p.user?.username} · {p.user?.nomorIdentitas ?? "—"}
                     </p>
                   </td>
-                  <td className="px-4 py-3">
-                    <p className="font-medium text-slate-700 dark:text-slate-200">
-                      {p.perihal}
+                  <td>
+                    <p className="font-medium">{p.perihal}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-abu">
                       {p.jenisSurat?.namaJenis} ({p.jenisSurat?.kodeSurat})
                     </p>
                     {p.filePersyaratan ? (
                       <button
                         type="button"
                         onClick={() => unduhFile(p.filePersyaratan!)}
-                        className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand-600 hover:underline dark:text-brand-400"
+                        className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-merah underline"
                       >
                         <Ikon nama="unduh" size={13} />
                         {namaFileDariUrl(p.filePersyaratan)}
                       </button>
                     ) : (
-                      <p className="mt-1 text-xs text-slate-400">
+                      <p className="mt-1 text-xs text-abu">
                         Tanpa berkas persyaratan
                       </p>
                     )}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-slate-500 dark:text-slate-400">
+                  <td className="whitespace-nowrap text-abu">
                     {formatTanggal(p.createdAt)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td>
                     <BadgePermohonan status={p.status} />
                   </td>
-                  <td className="px-4 py-3">
+                  <td>
                     <div className="flex flex-wrap justify-end gap-1.5">
                       <button
                         type="button"
-                        className="btn-secondary !px-2.5 !py-1.5 !text-xs"
+                        className="btn"
                         onClick={() => setLihat(p)}
                       >
                         <Ikon nama="mata" size={14} /> Tinjau
@@ -215,7 +205,7 @@ export default function VerifikasiTabel({ permohonan, surat }: Props) {
                         <>
                           <button
                             type="button"
-                            className="btn-success !px-2.5 !py-1.5 !text-xs"
+                            className="btn-hijau"
                             onClick={() => verifikasi(p)}
                             disabled={proses}
                           >
@@ -223,7 +213,7 @@ export default function VerifikasiTabel({ permohonan, surat }: Props) {
                           </button>
                           <button
                             type="button"
-                            className="btn-danger !px-2.5 !py-1.5 !text-xs"
+                            className="btn-bahaya"
                             onClick={() => {
                               setTolak(p);
                               setAlasan("");
@@ -238,7 +228,7 @@ export default function VerifikasiTabel({ permohonan, surat }: Props) {
                       !punyaKonsep.has(p.id) ? (
                         <Link
                           href={`/tu/konsep?buat=${p.id}`}
-                          className="btn-primary !px-2.5 !py-1.5 !text-xs"
+                          className="btn"
                         >
                           <Ikon nama="pensil" size={14} /> Buat Konsep
                         </Link>
@@ -277,17 +267,17 @@ export default function VerifikasiTabel({ permohonan, surat }: Props) {
             />
             <Baris label="Diajukan" nilai={formatTanggal(lihat.createdAt)} />
             <div className="flex gap-2">
-              <span className="w-40 shrink-0 text-slate-500">Status</span>
+              <span className="w-40 shrink-0 text-abu">Status</span>
               <BadgePermohonan status={lihat.status} />
             </div>
             {lihat.status === "DITOLAK" && lihat.catatanPenolakan ? (
-              <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
+              <div className="alert">
                 <p className="font-semibold">Alasan penolakan:</p>
                 <p>{lihat.catatanPenolakan}</p>
               </div>
             ) : null}
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800">
-              <p className="mb-2 font-medium text-slate-700 dark:text-slate-200">
+            <div className="rounded-[var(--radius-kecil)] border p-3" style={{ borderColor: "var(--garis)", background: "var(--baris)" }}>
+              <p className="mb-2 font-bold">
                 Berkas Persyaratan
               </p>
               {lihat.filePersyaratan ? (
@@ -296,29 +286,29 @@ export default function VerifikasiTabel({ permohonan, surat }: Props) {
                     href={lihat.filePersyaratan}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-secondary !py-1.5 !text-xs"
+                    className="btn"
                   >
                     Buka Berkas
                   </a>
                   <button
                     type="button"
-                    className="btn-secondary !py-1.5 !text-xs"
+                    className="btn"
                     onClick={() => unduhFile(lihat.filePersyaratan!)}
                   >
                     <Ikon nama="unduh" size={14} /> Unduh
                   </button>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-abu">
                     {namaFileDariUrl(lihat.filePersyaratan)}
                   </span>
                 </div>
               ) : (
-                <p className="text-xs text-slate-500">Tidak ada berkas.</p>
+                <p className="text-xs text-abu">Tidak ada berkas.</p>
               )}
             </div>
             {lihat.surat ? (
-              <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
+              <div className="rounded-[var(--radius-kecil)] border p-3" style={{ borderColor: "var(--garis)" }}>
                 <div className="flex items-center gap-2">
-                  <span className="text-slate-500">Konsep surat:</span>
+                  <span className="text-abu">Konsep surat:</span>
                   <BadgePersetujuan status={lihat.surat.statusPersetujuan} />
                 </div>
               </div>
@@ -333,13 +323,13 @@ export default function VerifikasiTabel({ permohonan, surat }: Props) {
         onClose={() => setTolak(null)}
         title="Tolak Permohonan"
       >
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm text-abu">
           Tolak permohonan <strong>{tolak?.perihal}</strong> dari{" "}
           <strong>{tolak?.user?.namaLengkap}</strong>. Alasan penolakan wajib
           diisi dan akan ditampilkan kepada pemohon.
         </p>
         <textarea
-          className="input mt-3 min-h-[110px]"
+          className="in mt-3"
           placeholder="Tuliskan alasan penolakan…"
           value={alasan}
           onChange={(e) => setAlasan(e.target.value)}
@@ -348,7 +338,7 @@ export default function VerifikasiTabel({ permohonan, surat }: Props) {
         <div className="mt-4 flex justify-end gap-2">
           <button
             type="button"
-            className="btn-secondary"
+            className="btn"
             onClick={() => setTolak(null)}
             disabled={proses}
           >
@@ -356,7 +346,7 @@ export default function VerifikasiTabel({ permohonan, surat }: Props) {
           </button>
           <button
             type="button"
-            className="btn-danger"
+            className="btn-bahaya"
             onClick={tolakPermohonan}
             disabled={proses}
           >
@@ -371,8 +361,8 @@ export default function VerifikasiTabel({ permohonan, surat }: Props) {
 function Baris({ label, nilai }: { label: string; nilai: string }) {
   return (
     <div className="flex gap-2">
-      <span className="w-40 shrink-0 text-slate-500">{label}</span>
-      <span className="text-slate-800 dark:text-slate-200">{nilai}</span>
+      <span className="w-40 shrink-0 text-abu">{label}</span>
+      <span>{nilai}</span>
     </div>
   );
 }

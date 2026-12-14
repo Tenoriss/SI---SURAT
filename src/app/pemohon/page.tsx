@@ -1,12 +1,21 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Ikon } from "@/components/AppShell";
-import { BadgePermohonan, EmptyState, Judul, StatCard } from "@/components/ui";
+import { BadgePermohonan, EmptyState, StatCard } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { listPermohonanByUser } from "@/lib/db";
 import { formatTanggal } from "@/lib/format";
 
 export const metadata = { title: "Dashboard Pemohon" };
+
+const ALUR = [
+  "Pemohon mengajukan permohonan",
+  "TU menerima dan membuat konsep",
+  "Kepala Sekolah menyetujui konsep",
+  "TU mencetak, Kepala Sekolah menandatangani, TU menstempel",
+  "TU scan dan menyimpan ke arsip",
+  "Surat asli diberikan, salinan digital bisa diunduh",
+];
 
 export default async function DashboardPemohon() {
   const user = await getCurrentUser();
@@ -14,117 +23,103 @@ export default async function DashboardPemohon() {
 
   const daftar = await listPermohonanByUser(user.id);
   const hitung = (s: string) => daftar.filter((p) => p.status === s).length;
-
   const terbaru = daftar.slice(0, 5);
 
   return (
     <div>
-      <Judul
-        teks={`Halo, ${user.namaLengkap.split(" ")[0]} 👋`}
-        deskripsi="Pantau status pengajuan surat Anda di sini."
-        aksi={
-          <>
-            <Link href="/pemohon/ajukan" className="btn-primary">
-              <Ikon nama="tambah" size={16} />
-              Ajukan Surat
-            </Link>
-            <Link href="/pemohon/kelola" className="btn-secondary">
-              Kelola Permohonan
-            </Link>
-          </>
-        }
-      />
+      {/* Hero */}
+      <div className="hero">
+        <h2>Kelola permohonan dan surat Anda</h2>
+        <p>
+          Ajukan permohonan surat, pantau prosesnya, lalu lihat dan unduh
+          surat yang sudah selesai.
+        </p>
+        <div className="hero-aksi">
+          <Link href="/pemohon/ajukan" className="btn-emas">
+            <Ikon nama="tambah" size={16} /> Ajukan permohonan
+          </Link>
+          <Link href="/pemohon/salinan" className="btn-emas">
+            <Ikon nama="folder" size={16} /> Lihat surat saya
+          </Link>
+        </div>
+      </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Kartu statistik */}
+      <div className="cards">
         <StatCard
           label="Menunggu Verifikasi"
           nilai={hitung("MENUNGGU_VERIFIKASI")}
-          warna="amber"
-          ikon={<Ikon nama="jam" size={20} />}
+          sub="Pengajuan baru"
+          ikon={<Ikon nama="jam" size={22} />}
         />
         <StatCard
           label="Sedang Diproses TU"
           nilai={hitung("DIPROSES_TU")}
-          warna="blue"
-          ikon={<Ikon nama="pensil" size={20} />}
+          sub="Konsep sedang disusun"
+          ikon={<Ikon nama="pensil" size={22} />}
         />
         <StatCard
-          label="Selesai / Terbit"
+          label="Surat Selesai"
           nilai={hitung("SELESAI")}
-          warna="emerald"
-          ikon={<Ikon nama="centang" size={20} />}
+          sub="Siap dilihat/diunduh"
+          ikon={<Ikon nama="centang" size={22} />}
         />
         <StatCard
           label="Ditolak"
           nilai={hitung("DITOLAK")}
-          warna="red"
-          ikon={<Ikon nama="keluar" size={20} />}
+          sub="Lihat alasan penolakan"
+          ikon={<Ikon nama="keluar" size={22} />}
         />
       </div>
 
-      <div className="mt-6">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-semibold text-slate-900 dark:text-slate-100">
-            Permohonan Terbaru
-          </h2>
-          <Link
-            href="/pemohon/kelola"
-            className="text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400"
-          >
-            Lihat semua →
-          </Link>
+      {/* Alur + aktivitas */}
+      <div className="grid2 rata">
+        <div className="panel">
+          <h3>Alur layanan surat</h3>
+          <div className="status-flow alur">
+            {ALUR.map((t, i) => (
+              <div className="step" key={i}>
+                <span className="no">{i + 1}</span>
+                <span>{t}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {terbaru.length === 0 ? (
-          <EmptyState
-            judul="Belum ada permohonan"
-            pesan="Mulai dengan mengajukan surat pertama Anda."
-            aksi={
-              <Link href="/pemohon/ajukan" className="btn-primary">
-                Ajukan Surat
-              </Link>
-            }
-          />
-        ) : (
-          <div className="card overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-slate-200 text-xs uppercase text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                  <th className="px-4 py-3">Jenis Surat</th>
-                  <th className="px-4 py-3">Perihal</th>
-                  <th className="px-4 py-3">Tanggal</th>
-                  <th className="px-4 py-3">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {terbaru.map((p) => (
-                  <tr
-                    key={p.id}
-                    className="border-b border-slate-100 last:border-0 dark:border-slate-800"
-                  >
-                    <td className="px-4 py-3">
-                      <p className="font-medium text-slate-800 dark:text-slate-200">
-                        {p.jenisSurat?.namaJenis ?? "—"}
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        Kode {p.jenisSurat?.kodeSurat ?? "—"}
-                      </p>
-                    </td>
-                    <td className="max-w-[240px] truncate px-4 py-3 text-slate-600 dark:text-slate-300">
-                      {p.perihal}
-                    </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-500 dark:text-slate-400">
-                      {formatTanggal(p.createdAt)}
-                    </td>
-                    <td className="px-4 py-3">
+        <div className="panel">
+          <h3>Aktivitas terbaru</h3>
+          {terbaru.length === 0 ? (
+            <EmptyState
+              judul="Belum ada aktivitas"
+              pesan="Ajukan surat pertama Anda untuk memulai."
+              aksi={
+                <Link href="/pemohon/ajukan" className="btn-utama mt-2">
+                  Ajukan Surat
+                </Link>
+              }
+            />
+          ) : (
+            <ul className="log">
+              {terbaru.map((p) => (
+                <li key={p.id}>
+                  <div className="min-w-0">
+                    <b className="block truncate">{p.perihal}</b>
+                    <small className="mt-0.5 block" style={{ color: "var(--abu)" }}>
+                      {p.jenisSurat?.namaJenis} · {formatTanggal(p.createdAt)} ·{" "}
                       <BadgePermohonan status={p.status} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                    </small>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          <Link
+            href="/pemohon/kelola"
+            className="btn mt-4 inline-flex"
+          >
+            Kelola permohonan →
+          </Link>
+        </div>
       </div>
     </div>
   );

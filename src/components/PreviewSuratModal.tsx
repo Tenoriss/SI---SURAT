@@ -79,33 +79,34 @@ export default function PreviewSuratModal({
     >
       <div className="my-6 w-full max-w-3xl">
         {/* Toolbar (tidak ikut tercetak) */}
-        <div className="no-print mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/95 px-4 py-3 shadow-lg dark:bg-slate-900/95">
+        <div className="no-print mb-3 flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-kecil)] px-4 py-3"
+          style={{ background: "var(--putih)", border: "1px solid var(--garis)", boxShadow: "var(--bayangan)" }}>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
+            <p className="truncate text-sm font-bold">
               {judul}
             </p>
-            <p className="truncate font-mono text-xs text-slate-500 dark:text-slate-400">
+            <p className="truncate font-mono text-xs text-abu">
               {nomorSurat ?? "Belum bernomor"}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             {aksiTambahan}
-            <button type="button" className="btn-secondary" onClick={unduhSalinan}>
+            <button type="button" className="btn" onClick={unduhSalinan}>
               Unduh Salinan
             </button>
             {fileSalinanDigital ? (
               <button
                 type="button"
-                className="btn-secondary"
+                className="btn"
                 onClick={() => unduhFile(fileSalinanDigital)}
               >
                 File Digital
               </button>
             ) : null}
-            <button type="button" className="btn-primary" onClick={cetak}>
+            <button type="button" className="btn-utama !h-9 !text-sm" onClick={cetak}>
               Cetak
             </button>
-            <button type="button" className="btn-secondary" onClick={onClose}>
+            <button type="button" className="btn" onClick={onClose}>
               Tutup
             </button>
           </div>

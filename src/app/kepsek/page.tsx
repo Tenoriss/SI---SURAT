@@ -1,12 +1,21 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Ikon } from "@/components/AppShell";
-import { BadgePersetujuan, EmptyState, Judul, StatCard } from "@/components/ui";
+import { BadgePersetujuan, EmptyState, StatCard } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { listAllSurat, listArsip } from "@/lib/db";
 import { formatTanggal } from "@/lib/format";
 
 export const metadata = { title: "Dashboard Kepsek" };
+
+const ALUR = [
+  "Pemohon mengajukan permohonan",
+  "TU menerima dan membuat konsep",
+  "Kepala Sekolah menyetujui konsep",
+  "TU mencetak, Kepala Sekolah menandatangani, TU menstempel",
+  "TU scan dan menyimpan ke arsip",
+  "Surat asli diberikan, salinan digital bisa diunduh",
+];
 
 export default async function DashboardKepsek() {
   const user = await getCurrentUser();
@@ -19,86 +28,94 @@ export default async function DashboardKepsek() {
 
   return (
     <div>
-      <Judul
-        teks="Dashboard Kepala Sekolah"
-        deskripsi={`Selamat bertugas, ${user.namaLengkap}. Tinjau konsep surat yang menunggu persetujuan Anda.`}
-        aksi={
-          <Link href="/kepsek/persetujuan" className="btn-primary">
-            <Ikon nama="centang" size={16} /> Persetujuan Konsep
+      {/* Hero */}
+      <div className="hero">
+        <h2>Pemeriksaan surat</h2>
+        <p>
+          Periksa konsep surat dari Tata Usaha, setujui jika sudah benar atau
+          kembalikan untuk diperbaiki.
+        </p>
+        <div className="hero-aksi">
+          <Link href="/kepsek/persetujuan" className="btn-emas">
+            <Ikon nama="centang" size={16} /> Periksa surat
           </Link>
-        }
-      />
+          <Link href="/kepsek/arsip" className="btn-emas">
+            <Ikon nama="cari" size={16} /> Cari arsip
+          </Link>
+        </div>
+      </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Kartu statistik */}
+      <div className="cards">
         <StatCard
-          label="Menunggu Persetujuan"
+          label="Menunggu Pemeriksaan"
           nilai={menunggu.length}
-          warna="amber"
-          ikon={<Ikon nama="jam" size={20} />}
-          sub="konsep siap ditinjau"
+          sub="Konsep surat"
+          ikon={<Ikon nama="jam" size={22} />}
+        />
+        <StatCard
+          label="Perlu Revisi"
+          nilai={revisi.length}
+          sub="Dikembalikan ke TU"
+          ikon={<Ikon nama="pensil" size={22} />}
         />
         <StatCard
           label="Surat Disetujui"
           nilai={disetujui.length}
-          warna="emerald"
-          ikon={<Ikon nama="centang" size={20} />}
-          sub="terbit & bernomor"
+          sub="Terbit & bernomor"
+          ikon={<Ikon nama="centang" size={22} />}
         />
         <StatCard
-          label="Dikembalikan (Revisi)"
-          nilai={revisi.length}
-          warna="red"
-          ikon={<Ikon nama="pensil" size={20} />}
-          sub="diperbaiki TU"
-        />
-        <StatCard
-          label="Total Arsip Surat"
+          label="Total Arsip"
           nilai={arsip.length}
-          warna="blue"
-          ikon={<Ikon nama="arsip" size={20} />}
-          sub="tersimpan digital"
+          sub="Tersimpan digital"
+          ikon={<Ikon nama="arsip" size={22} />}
         />
       </div>
 
-      <div className="mt-6">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-semibold text-slate-900 dark:text-slate-100">
-            Konsep Menunggu Persetujuan
-          </h2>
-          <Link
-            href="/kepsek/persetujuan"
-            className="text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400"
-          >
-            Buka halaman persetujuan →
-          </Link>
-        </div>
-
-        {menunggu.length === 0 ? (
-          <EmptyState
-            judul="Tidak ada antrean persetujuan"
-            pesan="Semua konsep surat sudah Anda tinjau. Konsep baru dari TU akan muncul di sini."
-          />
-        ) : (
-          <div className="card divide-y divide-slate-100 dark:divide-slate-800">
-            {menunggu.slice(0, 6).map((s) => (
-              <div
-                key={s.id}
-                className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
-              >
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-200">
-                    {s.permohonan?.jenisSurat?.namaJenis} — {s.permohonan?.perihal}
-                  </p>
-                  <p className="truncate text-xs text-slate-500">
-                    Pemohon: {s.permohonan?.user?.namaLengkap} · dibuat{" "}
-                    {formatTanggal(s.createdAt)} oleh {s.createdBy?.namaLengkap}
-                  </p>
-                </div>
-                <BadgePersetujuan status={s.statusPersetujuan} />
+      {/* Alur + antrean */}
+      <div className="grid2 rata">
+        <div className="panel">
+          <h3>Alur layanan surat</h3>
+          <div className="status-flow alur">
+            {ALUR.map((t, i) => (
+              <div className="step" key={i}>
+                <span className="no">{i + 1}</span>
+                <span>{t}</span>
               </div>
             ))}
           </div>
-        )}
+        </div>
+
+        <div className="panel">
+          <h3>Menunggu pemeriksaan</h3>
+          {menunggu.length === 0 ? (
+            <EmptyState
+              judul="Tidak ada antrean"
+              pesan="Semua konsep surat sudah Anda periksa."
+            />
+          ) : (
+            <ul className="log">
+              {menunggu.slice(0, 5).map((s) => (
+                <li key={s.id}>
+                  <div className="min-w-0">
+                    <b className="block truncate">
+                      {s.permohonan?.jenisSurat?.namaJenis}
+                    </b>
+                    <small className="mt-0.5 block" style={{ color: "var(--abu)" }}>
+                      {s.permohonan?.user?.namaLengkap} ·{" "}
+                      {formatTanggal(s.createdAt)} ·{" "}
+                      <BadgePersetujuan status={s.statusPersetujuan} />
+                    </small>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          <Link href="/kepsek/persetujuan" className="btn mt-4 inline-flex">
+            Buka halaman pemeriksaan →
+          </Link>
+        </div>
       </div>
     </div>
   );

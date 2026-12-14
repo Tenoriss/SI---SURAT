@@ -76,14 +76,14 @@ export default function AjukanForm({ jenis }: { jenis: JenisSurat[] }) {
   }
 
   return (
-    <form onSubmit={submit} className="card space-y-4 p-6" noValidate>
+    <form onSubmit={submit} className="panel space-y-5" noValidate>
       <div>
         <label htmlFor="jenis" className="label">
-          Jenis Surat <span className="text-red-500">*</span>
+          Jenis Surat <span style={{ color: "#DC2626" }}>*</span>
         </label>
         <select
           id="jenis"
-          className="input"
+          className="in"
           value={jenisSuratId}
           onChange={(e) => setJenisSuratId(e.target.value)}
           disabled={proses}
@@ -99,11 +99,11 @@ export default function AjukanForm({ jenis }: { jenis: JenisSurat[] }) {
 
       <div>
         <label htmlFor="perihal" className="label">
-          Perihal <span className="text-red-500">*</span>
+          Perihal <span style={{ color: "#DC2626" }}>*</span>
         </label>
         <input
           id="perihal"
-          className="input"
+          className="in"
           placeholder="mis. Pengajuan beasiswa prestasi"
           value={perihal}
           onChange={(e) => setPerihal(e.target.value)}
@@ -113,11 +113,11 @@ export default function AjukanForm({ jenis }: { jenis: JenisSurat[] }) {
 
       <div>
         <label htmlFor="keterangan" className="label">
-          Keterangan Keperluan <span className="text-red-500">*</span>
+          Keterangan Keperluan <span style={{ color: "#DC2626" }}>*</span>
         </label>
         <textarea
           id="keterangan"
-          className="input min-h-[110px]"
+          className="in"
           placeholder="Jelaskan keperluan penggunaan surat…"
           value={keterangan}
           onChange={(e) => setKeterangan(e.target.value)}
@@ -127,36 +127,33 @@ export default function AjukanForm({ jenis }: { jenis: JenisSurat[] }) {
 
       <div>
         <label htmlFor="file" className="label">
-          Berkas Persyaratan <span className="text-red-500">*</span>{" "}
-          <span className="font-normal text-slate-500">(PDF/JPG/PNG, maks 10 MB)</span>
+          Berkas Persyaratan <span style={{ color: "#DC2626" }}>*</span>{" "}
+          <span className="label-sub">(PDF/JPG/PNG, maks 10 MB)</span>
         </label>
         <input
           id="file"
           type="file"
           accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
-          className="input file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-slate-700 hover:file:bg-slate-200 dark:file:bg-slate-700 dark:file:text-slate-200"
+          className="in file:mr-3 file:cursor-pointer file:rounded-lg file:border file:border-[#e6d9b8] file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-ink"
           onChange={(e) => pilihFile(e.target.files?.[0] ?? null)}
           disabled={proses}
         />
         {file ? (
-          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-            Dipilih: <span className="font-medium">{file.name}</span> (
+          <p className="mt-1.5 text-xs" style={{ color: "var(--abu)" }}>
+            Dipilih: <span className="font-bold">{file.name}</span> (
             {(file.size / 1024 / 1024).toFixed(2)} MB)
           </p>
         ) : null}
       </div>
 
       {error ? (
-        <p
-          role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300"
-        >
+        <p role="alert" className="alert">
           {error}
         </p>
       ) : null}
 
-      <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-4 dark:border-slate-800">
-        <button type="submit" disabled={proses} className="btn-primary">
+      <div className="flex flex-wrap gap-2.5 border-t pt-4" style={{ borderColor: "var(--garis)" }}>
+        <button type="submit" disabled={proses} className="btn-utama">
           {proses ? (
             <>
               <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -171,7 +168,7 @@ export default function AjukanForm({ jenis }: { jenis: JenisSurat[] }) {
         </button>
         <button
           type="button"
-          className="btn-secondary"
+          className="btn"
           onClick={() => {
             setJenisSuratId("");
             setPerihal("");

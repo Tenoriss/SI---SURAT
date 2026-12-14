@@ -28,32 +28,24 @@ export default function SalinanDaftar({ daftar }: { daftar: Item[] }) {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="cards !mb-0 grid-cols-1 md:grid-cols-2 xl:grid-cols-3">
         {daftar.map((item) => (
-          <div key={item.id} className="card flex flex-col p-5">
+          <div key={item.id} className="card !flex-col !items-stretch !gap-0">
             <div className="flex items-start justify-between gap-2">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300">
+              <div className="card-ico">
                 <Ikon nama="dokumen" size={20} />
               </div>
-              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">
-                Terbit
-              </span>
+              <span className="pill pill-ok">Terbit</span>
             </div>
-            <h2 className="mt-3 font-semibold text-slate-900 dark:text-slate-100">
-              {item.jenisNama}
-            </h2>
-            <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-300">
-              {item.perihal}
-            </p>
-            <p className="mt-3 font-mono text-xs text-slate-500 dark:text-slate-400">
-              {item.surat.nomorSurat}
-            </p>
-            <p className="mt-1 text-xs text-slate-400">
+            <h2 className="mt-3 font-extrabold">{item.jenisNama}</h2>
+            <p className="mt-0.5 text-sm text-abu">{item.perihal}</p>
+            <p className="mt-3 font-mono text-xs text-abu">{item.surat.nomorSurat}</p>
+            <p className="mt-1 text-xs text-abu">
               Disetujui {formatTanggal(item.surat.tanggalDisetujui)}
             </p>
             <button
               type="button"
-              className="btn-primary mt-4 w-full"
+              className="btn-utama mt-4 w-full"
               onClick={() => setAktif(item)}
             >
               <Ikon nama="mata" size={16} />

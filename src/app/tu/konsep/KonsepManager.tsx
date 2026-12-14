@@ -185,7 +185,7 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
             (s) => (
               <span
                 key={s}
-                className="rounded-full border border-slate-200 bg-white px-3 py-1 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                className="pill"
               >
                 {LABEL_STATUS_PERSETUJUAN[s]}:{" "}
                 <strong>{surat.filter((x) => x.statusPersetujuan === s).length}</strong>
@@ -195,7 +195,7 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
         </div>
         <button
           type="button"
-          className="btn-primary"
+          className="btn-utama"
           onClick={() => {
             setBukaBuat(true);
             setErrorBuat(null);
@@ -224,25 +224,25 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
           {terurut.map((s) => {
             const p = s.permohonan;
             return (
-              <div key={s.id} className="card p-4">
+              <div key={s.id} className="panel !p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-semibold text-slate-900 dark:text-slate-100">
+                      <h3 className="font-bold">
                         {p?.jenisSurat?.namaJenis ?? "Konsep Surat"}
                       </h3>
                       <BadgePersetujuan status={s.statusPersetujuan} />
                     </div>
-                    <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-300">
+                    <p className="mt-0.5 text-sm text-abu">
                       {p?.perihal} — {p?.user?.namaLengkap} (
                       {p?.user?.nomorIdentitas ?? "—"})
                     </p>
-                    <p className="mt-1 font-mono text-xs text-slate-500">
+                    <p className="mt-1 font-mono text-xs text-abu">
                       {s.nomorSurat ?? "Belum bernomor"} · dibuat{" "}
                       {formatTanggal(s.createdAt)}
                     </p>
                     {s.statusPersetujuan === "REVISI" && s.catatanRevisi ? (
-                      <p className="mt-2 rounded-md border border-orange-200 bg-orange-50 px-3 py-2 text-xs text-orange-800 dark:border-orange-900 dark:bg-orange-950 dark:text-orange-200">
+                      <p className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
                         <strong>Catatan revisi Kepsek:</strong> {s.catatanRevisi}
                       </p>
                     ) : null}
@@ -251,7 +251,7 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
                   <div className="flex flex-wrap gap-1.5">
                     <button
                       type="button"
-                      className="btn-secondary !px-2.5 !py-1.5 !text-xs"
+                      className="btn"
                       onClick={() => setPratinjau(s)}
                     >
                       <Ikon nama="mata" size={14} /> Pratinjau
@@ -260,14 +260,14 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
                       <>
                         <button
                           type="button"
-                          className="btn-secondary !px-2.5 !py-1.5 !text-xs"
+                          className="btn"
                           onClick={() => bukaEdit(s)}
                         >
                           <Ikon nama="pensil" size={14} /> Edit
                         </button>
                         <button
                           type="button"
-                          className="btn-primary !px-2.5 !py-1.5 !text-xs"
+                          className="btn-merah"
                           onClick={() => setKirim(s)}
                         >
                           Kirim ke Kepsek
@@ -277,7 +277,7 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
                     {s.statusPersetujuan === "DRAFT" ? (
                       <button
                         type="button"
-                        className="btn-danger !px-2.5 !py-1.5 !text-xs"
+                        className="btn-bahaya"
                         onClick={() => setHapus(s)}
                       >
                         Hapus
@@ -297,12 +297,12 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
         onClose={() => setBukaBuat(false)}
         title="Buat Konsep Surat"
       >
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm text-abu">
           Pilih permohonan yang sudah diverifikasi. Isi konsep akan otomatis
           diisi dari template jenis surat terkait.
         </p>
         <select
-          className="input mt-3"
+          className="in mt-3"
           value={pilihPermohonan}
           onChange={(e) => setPilihPermohonan(e.target.value)}
           disabled={proses}
@@ -315,19 +315,17 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
           ))}
         </select>
         {kandidat.length === 0 ? (
-          <p className="mt-2 text-xs text-amber-600 dark:text-amber-400">
+          <p className="mt-2 text-xs font-semibold text-amber-700 dark:text-amber-400">
             Tidak ada permohonan Diproses TU yang belum memiliki konsep.
           </p>
         ) : null}
         {errorBuat ? (
-          <p className="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
-            {errorBuat}
-          </p>
+          <p className="alert mt-3" role="alert">{errorBuat}</p>
         ) : null}
         <div className="mt-4 flex justify-end gap-2">
           <button
             type="button"
-            className="btn-secondary"
+            className="btn"
             onClick={() => setBukaBuat(false)}
             disabled={proses}
           >
@@ -335,7 +333,7 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
           </button>
           <button
             type="button"
-            className="btn-primary"
+            className="btn-utama"
             onClick={buatKonsep}
             disabled={proses}
           >
@@ -357,7 +355,7 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
       >
         {editor ? (
           <div className="space-y-3">
-            <div className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+            <div className="rounded-[var(--radius-kecil)] px-3 py-2 text-xs" style={{ background: "var(--baris)", color: "var(--abu)" }}>
               <p>
                 <strong>{editor.surat.permohonan?.jenisSurat?.namaJenis}</strong>{" "}
                 — {editor.surat.permohonan?.perihal}
@@ -369,27 +367,25 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
             </div>
             {editor.surat.statusPersetujuan === "REVISI" &&
             editor.surat.catatanRevisi ? (
-              <div className="rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-sm text-orange-800 dark:border-orange-900 dark:bg-orange-950 dark:text-orange-200">
+              <div className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
                 <strong>Catatan revisi Kepsek:</strong>{" "}
                 {editor.surat.catatanRevisi}
               </div>
             ) : null}
             <textarea
-              className="input min-h-[380px] font-mono text-[13px] leading-relaxed"
+              className="in min-h-[380px] font-mono text-[13px] leading-relaxed"
               value={isiBaru}
               onChange={(e) => setIsiBaru(e.target.value)}
               disabled={proses}
               spellCheck={false}
             />
             {errorEditor ? (
-              <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
-                {errorEditor}
-              </p>
+              <p className="alert" role="alert">{errorEditor}</p>
             ) : null}
             <div className="flex flex-wrap justify-end gap-2">
               <button
                 type="button"
-                className="btn-secondary"
+                className="btn"
                 onClick={() => setEditor(null)}
                 disabled={proses}
               >
@@ -397,7 +393,7 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
               </button>
               <button
                 type="button"
-                className="btn-secondary"
+                className="btn"
                 onClick={simpanDraf}
                 disabled={proses}
               >
@@ -405,7 +401,7 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
               </button>
               <button
                 type="button"
-                className="btn-primary"
+                className="btn-utama"
                 onClick={() => editor && kirimKeKepsek(editor.surat, isiBaru)}
                 disabled={proses}
               >
@@ -422,14 +418,14 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
         onClose={() => setKirim(null)}
         title="Kirim ke Kepala Sekolah?"
       >
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm text-abu">
           Konsep <strong>{kirim?.permohonan?.jenisSurat?.namaJenis}</strong>{" "}
           akan dikirim ke Kepala Sekolah untuk disetujui atau direvisi.
         </p>
         <div className="mt-4 flex justify-end gap-2">
           <button
             type="button"
-            className="btn-secondary"
+            className="btn"
             onClick={() => setKirim(null)}
             disabled={proses}
           >
@@ -437,7 +433,7 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
           </button>
           <button
             type="button"
-            className="btn-primary"
+            className="btn-utama"
             onClick={() => kirim && kirimKeKepsek(kirim, kirim.isiSurat)}
             disabled={proses}
           >
@@ -452,14 +448,14 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
         onClose={() => setHapus(null)}
         title="Hapus Konsep Draf?"
       >
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm text-abu">
           Konsep <strong>{hapus?.permohonan?.jenisSurat?.namaJenis}</strong>{" "}
           berstatus draf akan dihapus permanen.
         </p>
         <div className="mt-4 flex justify-end gap-2">
           <button
             type="button"
-            className="btn-secondary"
+            className="btn"
             onClick={() => setHapus(null)}
             disabled={proses}
           >
@@ -467,7 +463,7 @@ export default function KonsepManager({ permohonan, surat, buatDari }: Props) {
           </button>
           <button
             type="button"
-            className="btn-danger"
+            className="btn-bahaya"
             onClick={hapusKonsep}
             disabled={proses}
           >

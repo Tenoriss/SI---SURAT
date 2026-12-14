@@ -5,10 +5,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import type { Role } from "@/lib/types";
 
-/** Ikon SVG mini */
-export function Ikon({ nama, size = 18 }: { nama: string; size?: number }) {
+/** Ikon stroke (gaya referensi) */
+export function Ikon({ nama, size = 19 }: { nama: string; size?: number }) {
   const p: Record<string, ReactNode> = {
-    beranda: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />,
+    beranda: (
+      <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
+    ),
     dokumen: (
       <>
         <path d="M6 3h8l4 4v14H6V3Z" />
@@ -58,16 +60,31 @@ export function Ikon({ nama, size = 18 }: { nama: string; size?: number }) {
         <path d="M12 7v5l3 2" />
       </>
     ),
-    folder: <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />,
+    folder: (
+      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+    ),
+    db: (
+      <>
+        <ellipse cx="12" cy="6" rx="8" ry="3" />
+        <path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
+      </>
+    ),
+    user: (
+      <>
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" />
+      </>
+    ),
   };
   return (
     <svg
+      className="ic"
       width={size}
       height={size}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -95,20 +112,44 @@ const NAV: Record<Role, NavItem[]> = {
     { href: "/tu/permohonan", label: "Permohonan Masuk", ikon: "dokumen" },
     { href: "/tu/konsep", label: "Konsep Surat", ikon: "pensil" },
     { href: "/tu/arsip", label: "Arsip Surat", ikon: "arsip" },
-    { href: "/tu/backup", label: "Backup Data", ikon: "unduh" },
+    { href: "/tu/backup", label: "Backup Data", ikon: "db" },
   ],
   KEPSEK: [
     { href: "/kepsek", label: "Dashboard", ikon: "beranda" },
-    { href: "/kepsek/persetujuan", label: "Persetujuan Konsep", ikon: "centang" },
-    { href: "/kepsek/arsip", label: "Pencarian Arsip", ikon: "cari" },
+    { href: "/kepsek/persetujuan", label: "Pemeriksaan Surat", ikon: "centang" },
+    { href: "/kepsek/arsip", label: "Arsip Surat", ikon: "cari" },
   ],
 };
 
-const LABEL_ROLE: Record<Role, string> = {
-  PEMOHON: "Pemohon",
-  TU: "Tata Usaha",
-  KEPSEK: "Kepala Sekolah",
+const JUDUL: Record<string, string> = {
+  "/pemohon": "Dashboard",
+  "/pemohon/ajukan": "Ajukan Surat",
+  "/pemohon/kelola": "Kelola Permohonan",
+  "/pemohon/salinan": "Salinan Surat",
+  "/tu": "Dashboard",
+  "/tu/permohonan": "Permohonan Masuk",
+  "/tu/konsep": "Konsep Surat",
+  "/tu/arsip": "Arsip Surat",
+  "/tu/backup": "Backup Data",
+  "/kepsek": "Dashboard",
+  "/kepsek/persetujuan": "Pemeriksaan Surat",
+  "/kepsek/arsip": "Arsip Surat",
 };
+
+const LABEL_ROLE: Record<Role, { badge: string; peran: string; inisial: string }> = {
+  PEMOHON: { badge: "Pemohon", peran: "Pemohon", inisial: "PM" },
+  TU: { badge: "Pengelola", peran: "Tata Usaha", inisial: "TU" },
+  KEPSEK: { badge: "Pemeriksa", peran: "Kepala Sekolah", inisial: "KS" },
+};
+
+function tanggalPanjang(): string {
+  return new Date().toLocaleDateString("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
 
 function ThemeToggle() {
   function toggle() {
@@ -126,7 +167,7 @@ function ThemeToggle() {
       onClick={toggle}
       aria-label="Ganti tema gelap/terang"
       title="Ganti tema"
-      className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+      className="menu-btn"
     >
       <span className="hidden dark:block">
         <Ikon nama="matahari" />
@@ -139,8 +180,9 @@ function ThemeToggle() {
 }
 
 /**
- * Shell aplikasi: sidebar dinamis per role + topbar (menu mobile,
- * tema gelap/terang, info user, logout).
+ * Shell aplikasi mengikuti design referensi:
+ * sidebar merah-gradasi (item aktif emas), topbar putih bergaris emas,
+ * judul halaman merah + tanggal, dan footer merah.
  */
 export default function AppShell({
   role,
@@ -155,9 +197,12 @@ export default function AppShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [buka, setBuka] = useState(false);
+  const [tutup, setTutup] = useState(false); // desktop collapse
+  const [buka, setBuka] = useState(false); // mobile drawer
   const [keluar, setKeluar] = useState(false);
   const nav = NAV[role];
+  const info = LABEL_ROLE[role];
+  const judul = JUDUL[pathname] ?? "SI-SURAT";
 
   async function logout() {
     setKeluar(true);
@@ -170,28 +215,19 @@ export default function AppShell({
   }
 
   const sidebar = (
-    <div className="flex h-full flex-col">
-      <div className="flex items-center gap-3 px-5 py-5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-lg font-bold text-white">
-          S
-        </div>
+    <>
+      <div className="brand-box">
+        <span className="brand-logo">S</span>
         <div className="min-w-0">
-          <p className="truncate font-bold text-white">SI-SURAT</p>
-          <p className="truncate text-xs text-slate-400">
-            Pengelolaan &amp; Pengarsipan Surat
-          </p>
+          <b>SI-SURAT</b>
+          <span>Sistem Pengelolaan Surat</span>
         </div>
       </div>
 
-      <p className="px-5 pb-2 pt-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-        Menu {LABEL_ROLE[role]}
-      </p>
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 pb-4">
+      <nav className="flex-1 overflow-y-auto">
         {nav.map((item) => {
           const aktif =
-            item.href === "/pemohon" ||
-            item.href === "/tu" ||
-            item.href === "/kepsek"
+            item.href === "/pemohon" || item.href === "/tu" || item.href === "/kepsek"
               ? pathname === item.href
               : pathname.startsWith(item.href);
           return (
@@ -199,11 +235,7 @@ export default function AppShell({
               key={item.href}
               href={item.href}
               onClick={() => setBuka(false)}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-                aktif
-                  ? "bg-brand-600 text-white shadow-sm"
-                  : "text-slate-300 hover:bg-slate-800 hover:text-white"
-              }`}
+              className={`nav-item ${aktif ? "nav-on" : ""}`}
             >
               <Ikon nama={item.ikon} />
               {item.label}
@@ -212,83 +244,96 @@ export default function AppShell({
         })}
       </nav>
 
-      <div className="border-t border-slate-800 px-4 py-4">
-        <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-700 text-sm font-bold text-white">
-            {nama.charAt(0).toUpperCase()}
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-white">{nama}</p>
-            <p className="truncate text-xs text-slate-400">@{username}</p>
-          </div>
+      <button
+        type="button"
+        onClick={logout}
+        disabled={keluar}
+        className="nav-item keluar-btn mt-auto w-full"
+      >
+        <Ikon nama="keluar" />
+        {keluar ? "Keluar…" : "Keluar"}
+      </button>
+    </>
+  );
+
+  const footer = (
+    <footer className="foot">
+      <div className="foot-brand">
+        <span className="foot-logo">S</span>
+        <div>
+          <b>SMK Yos Sudarso</b>
+          <span>Sistem Pengelolaan &amp; Pengarsipan Surat · Bagian Tata Usaha</span>
         </div>
-        <button
-          type="button"
-          onClick={logout}
-          disabled={keluar}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-700 px-3 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white disabled:opacity-50"
-        >
-          <Ikon nama="keluar" size={16} />
-          {keluar ? "Keluar…" : "Keluar"}
-        </button>
       </div>
-    </div>
+      <div className="foot-info">
+        <span>
+          {process.env.NEXT_PUBLIC_SCHOOL_ADDRESS || "Jl. Pendidikan No. 1, Jakarta"}
+        </span>
+        <span>Penomoran otomatis · Arsip digital · Backup data</span>
+      </div>
+      <div className="foot-copy">
+        © {new Date().getFullYear()} SMK Yos Sudarso. Seluruh hak dilindungi.
+      </div>
+    </footer>
   );
 
   return (
-    <div className="min-h-screen">
+    <div className={`app-shell ${tutup ? "tutup" : ""}`}>
       {/* Sidebar desktop */}
-      <aside className="no-print fixed inset-y-0 left-0 z-40 hidden w-64 bg-slate-900 lg:block">
-        {sidebar}
-      </aside>
+      <aside className="side">{sidebar}</aside>
 
-      {/* Drawer mobile */}
+      {/* Drawer mobile + tirai */}
       {buka ? (
-        <div className="no-print fixed inset-0 z-50 lg:hidden">
-          <div
-            className="absolute inset-0 bg-black/50"
-            onClick={() => setBuka(false)}
-          />
-          <aside className="absolute inset-y-0 left-0 w-64 bg-slate-900 shadow-2xl">
-            {sidebar}
-          </aside>
-        </div>
+        <>
+          <div className="tirai" onClick={() => setBuka(false)} />
+          <aside className="side side-mobile">{sidebar}</aside>
+        </>
       ) : null}
 
-      {/* Konten */}
-      <div className="lg:pl-64">
-        <header className="no-print sticky top-0 z-30 border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
-          <div className="flex h-14 items-center justify-between gap-3 px-4 sm:px-6">
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setBuka(true)}
-                aria-label="Buka menu"
-                className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:hidden"
-              >
-                <Ikon nama="menu" size={20} />
-              </button>
-              <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                {LABEL_ROLE[role]}
-              </span>
+      <div className="kolom">
+        <header className="top">
+          <div className="flex min-w-0 items-center gap-3.5">
+            <button
+              type="button"
+              className="menu-btn lg:hidden"
+              aria-label="Buka menu"
+              onClick={() => setBuka(true)}
+            >
+              <Ikon nama="menu" size={20} />
+            </button>
+            <button
+              type="button"
+              className="menu-btn hidden lg:grid"
+              aria-label="Ciutkan menu"
+              title="Ciutkan menu"
+              onClick={() => setTutup((v) => !v)}
+            >
+              <Ikon nama="menu" size={20} />
+            </button>
+            <div className="min-w-0">
+              <h1>{judul}</h1>
+              <small>{tanggalPanjang()}</small>
             </div>
-            <div className="flex items-center gap-1">
-              <ThemeToggle />
-              <button
-                type="button"
-                onClick={logout}
-                disabled={keluar}
-                className="ml-1 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-red-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-red-400 disabled:opacity-50 lg:hidden"
-              >
-                Keluar
-              </button>
+          </div>
+
+          <div className="user-box">
+            <span className="badge-role">{info.badge}</span>
+            <ThemeToggle />
+            <div className="pr">
+              <b>{nama}</b>
+              <small>{info.peran}</small>
+            </div>
+            <div className="av" title={username}>
+              {info.inisial}
             </div>
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <main className="view-muncul" key={pathname}>
           {children}
         </main>
+
+        {footer}
       </div>
     </div>
   );

@@ -127,14 +127,14 @@ export default function KelolaTabel({ permohonan, jenis }: Props) {
 
   return (
     <>
-      <div className="card overflow-x-auto">
-        <table className="w-full min-w-[760px] text-left text-sm">
+      <div className="tb">
+        <table className="min-w-[760px]">
           <thead>
-            <tr className="border-b border-slate-200 text-xs uppercase text-slate-500 dark:border-slate-700 dark:text-slate-400">
-              <th className="px-4 py-3">Jenis / Perihal</th>
-              <th className="px-4 py-3">Diajukan</th>
-              <th className="px-4 py-3">Status</th>
-              <th className="px-4 py-3 text-right">Aksi</th>
+            <tr>
+              <th>Jenis / Perihal</th>
+              <th>Diajukan</th>
+              <th>Status</th>
+              <th className="text-right">Aksi</th>
             </tr>
           </thead>
           <tbody>
@@ -145,44 +145,41 @@ export default function KelolaTabel({ permohonan, jenis }: Props) {
                   ? p.surat
                   : null;
               return (
-                <tr
-                  key={p.id}
-                  className="border-b border-slate-100 align-top last:border-0 dark:border-slate-800"
-                >
-                  <td className="px-4 py-3">
-                    <p className="font-medium text-slate-800 dark:text-slate-200">
+                <tr key={p.id} className="align-top">
+                  <td>
+                    <p className="font-medium">
                       {p.jenisSurat?.namaJenis ?? "—"}
                     </p>
-                    <p className="mt-0.5 text-slate-600 dark:text-slate-300">
+                    <p className="mt-0.5 text-abu">
                       {p.perihal}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-abu">
                       Kode {p.jenisSurat?.kodeSurat ?? "—"}
                     </p>
                     {p.status === "DITOLAK" && p.catatanPenolakan ? (
-                      <p className="mt-1.5 rounded-md border border-red-200 bg-red-50 px-2 py-1.5 text-xs text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+                      <p className="mt-1.5 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
                         <strong>Alasan penolakan:</strong> {p.catatanPenolakan}
                       </p>
                     ) : null}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3 text-slate-500 dark:text-slate-400">
+                  <td className="whitespace-nowrap text-abu">
                     {formatTanggal(p.createdAt)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td>
                     <BadgePermohonan status={p.status} />
                   </td>
-                  <td className="px-4 py-3">
+                  <td>
                     <div className="flex flex-wrap justify-end gap-1.5">
                       <button
                         type="button"
-                        className="btn-secondary !px-2.5 !py-1.5 !text-xs"
+                        className="btn"
                         onClick={() => setLihat(p)}
                       >
                         <Ikon nama="mata" size={14} /> Lihat
                       </button>
                       <button
                         type="button"
-                        className="btn-secondary !px-2.5 !py-1.5 !text-xs"
+                        className="btn"
                         onClick={() => bukaEdit(p)}
                         disabled={!bisaUbah}
                         title={
@@ -196,7 +193,7 @@ export default function KelolaTabel({ permohonan, jenis }: Props) {
                       {suratTerbit ? (
                         <button
                           type="button"
-                          className="btn-primary !px-2.5 !py-1.5 !text-xs"
+                          className="btn-hijau"
                           onClick={() => setPratinjau(suratTerbit)}
                         >
                           <Ikon nama="dokumen" size={14} /> Surat Terbit
@@ -204,7 +201,7 @@ export default function KelolaTabel({ permohonan, jenis }: Props) {
                       ) : null}
                       <button
                         type="button"
-                        className="btn-danger !px-2.5 !py-1.5 !text-xs"
+                        className="btn-bahaya"
                         onClick={() => setHapus(p)}
                         disabled={!bisaUbah}
                         title={
@@ -238,36 +235,36 @@ export default function KelolaTabel({ permohonan, jenis }: Props) {
             <Baris label="Keterangan Keperluan" nilai={lihat.keteranganKeperluan} />
             <Baris label="Diajukan" nilai={formatTanggal(lihat.createdAt)} />
             <div className="flex items-center gap-2">
-              <span className="w-40 shrink-0 text-slate-500">Status</span>
+              <span className="w-40 shrink-0 text-abu">Status</span>
               <BadgePermohonan status={lihat.status} />
             </div>
             {lihat.status === "DITOLAK" && lihat.catatanPenolakan ? (
-              <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
+              <div className="alert">
                 <p className="font-semibold">Alasan penolakan:</p>
                 <p>{lihat.catatanPenolakan}</p>
               </div>
             ) : null}
             <div className="flex items-center gap-2">
-              <span className="w-40 shrink-0 text-slate-500">Berkas Persyaratan</span>
+              <span className="w-40 shrink-0 text-abu">Berkas Persyaratan</span>
               {lihat.filePersyaratan ? (
                 <button
                   type="button"
-                  className="text-brand-600 underline hover:text-brand-700 dark:text-brand-400"
+                  className="font-bold text-merah underline"
                   onClick={() => unduhFile(lihat.filePersyaratan!)}
                 >
                   {namaFileDariUrl(lihat.filePersyaratan)}
                 </button>
               ) : (
-                <span className="text-slate-400">Tidak ada berkas</span>
+                <span className="text-abu opacity-70">Tidak ada berkas</span>
               )}
             </div>
             {lihat.surat?.nomorSurat ? (
-              <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-200">
+              <div className="rounded-[var(--radius-kecil)] border border-emerald-200 bg-emerald-50 p-3 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-200">
                 <p className="font-semibold">Surat sudah terbit</p>
                 <p className="font-mono text-sm">{lihat.surat.nomorSurat}</p>
                 <button
                   type="button"
-                  className="btn-success mt-2 !py-1.5 !text-xs"
+                  className="btn-hijau mt-2"
                   onClick={() => {
                     setPratinjau(lihat.surat!);
                     setLihat(null);
@@ -294,7 +291,7 @@ export default function KelolaTabel({ permohonan, jenis }: Props) {
               <label className="label" htmlFor="e-jenis">Jenis Surat</label>
               <select
                 id="e-jenis"
-                className="input"
+                className="in"
                 value={fJenis}
                 onChange={(e) => setFJenis(e.target.value)}
                 disabled={proses}
@@ -310,7 +307,7 @@ export default function KelolaTabel({ permohonan, jenis }: Props) {
               <label className="label" htmlFor="e-perihal">Perihal</label>
               <input
                 id="e-perihal"
-                className="input"
+                className="in"
                 value={fPerihal}
                 onChange={(e) => setFPerihal(e.target.value)}
                 disabled={proses}
@@ -320,7 +317,7 @@ export default function KelolaTabel({ permohonan, jenis }: Props) {
               <label className="label" htmlFor="e-ket">Keterangan Keperluan</label>
               <textarea
                 id="e-ket"
-                className="input min-h-[100px]"
+                className="in"
                 value={fKeterangan}
                 onChange={(e) => setFKeterangan(e.target.value)}
                 disabled={proses}
@@ -334,19 +331,19 @@ export default function KelolaTabel({ permohonan, jenis }: Props) {
                 id="e-file"
                 type="file"
                 accept=".pdf,.jpg,.jpeg,.png"
-                className="input"
+                className="in file:cursor-pointer"
                 onChange={(e) => setFFile(e.target.files?.[0] ?? null)}
                 disabled={proses}
               />
               {edit.filePersyaratan && !fFile ? (
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-abu">
                   Berkas saat ini: {namaFileDariUrl(edit.filePersyaratan)}
                 </p>
               ) : null}
             </div>
 
             {error ? (
-              <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+              <p className="alert" role="alert">
                 {error}
               </p>
             ) : null}
@@ -354,13 +351,13 @@ export default function KelolaTabel({ permohonan, jenis }: Props) {
             <div className="flex justify-end gap-2">
               <button
                 type="button"
-                className="btn-secondary"
+                className="btn"
                 onClick={() => setEdit(null)}
                 disabled={proses}
               >
                 Batal
               </button>
-              <button type="submit" className="btn-primary" disabled={proses}>
+              <button type="submit" className="btn-utama" disabled={proses}>
                 {proses ? <Spinner kecil /> : "Simpan Perubahan"}
               </button>
             </div>
@@ -374,14 +371,14 @@ export default function KelolaTabel({ permohonan, jenis }: Props) {
         onClose={() => setHapus(null)}
         title="Hapus Permohonan?"
       >
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm text-abu">
           Permohonan <strong>{hapus?.perihal}</strong> akan dihapus permanen.
           Tindakan ini tidak bisa dibatalkan.
         </p>
         <div className="mt-4 flex justify-end gap-2">
           <button
             type="button"
-            className="btn-secondary"
+            className="btn"
             onClick={() => setHapus(null)}
             disabled={proses}
           >
@@ -389,7 +386,7 @@ export default function KelolaTabel({ permohonan, jenis }: Props) {
           </button>
           <button
             type="button"
-            className="btn-danger"
+            className="btn-bahaya"
             onClick={konfirmasiHapus}
             disabled={proses}
           >
@@ -417,8 +414,8 @@ export default function KelolaTabel({ permohonan, jenis }: Props) {
 function Baris({ label, nilai }: { label: string; nilai: string }) {
   return (
     <div className="flex gap-2">
-      <span className="w-40 shrink-0 text-slate-500">{label}</span>
-      <span className="text-slate-800 dark:text-slate-200">{nilai}</span>
+      <span className="w-40 shrink-0 text-abu">{label}</span>
+      <span>{nilai}</span>
     </div>
   );
 }

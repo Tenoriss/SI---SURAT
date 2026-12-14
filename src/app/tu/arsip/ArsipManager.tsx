@@ -138,11 +138,9 @@ export default function ArsipManager({ awalArsip, awalPerluArsip }: Props) {
   return (
     <>
       {/* Surat menunggu arsipkan */}
-      <section className="mb-8">
-        <h2 className="mb-3 flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
-          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-amber-100 text-xs font-bold text-amber-700 dark:bg-amber-900/50 dark:text-amber-300">
-            {perluArsip.length}
-          </span>
+      <section className="panel mb-5">
+        <h2 className="flex items-center gap-2" style={{ marginBottom: 14 }}>
+          <span className="pill pill-wait">{perluArsip.length}</span>
           Surat Disetujui Menunggu Pengarsipan
         </h2>
         {perluArsip.length === 0 ? (
@@ -151,40 +149,33 @@ export default function ArsipManager({ awalArsip, awalPerluArsip }: Props) {
             pesan="Surat yang disetujui Kepsek akan muncul di sini untuk diunggah hasil scan-nya."
           />
         ) : (
-          <div className="card overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-sm">
+          <div className="tb">
+            <table className="min-w-[640px]">
               <thead>
-                <tr className="border-b border-slate-200 text-xs uppercase text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                  <th className="px-4 py-3">Nomor Surat</th>
-                  <th className="px-4 py-3">Jenis / Pemohon</th>
-                  <th className="px-4 py-3">Disetujui</th>
-                  <th className="px-4 py-3 text-right">Aksi</th>
+                <tr>
+                  <th>Nomor Surat</th>
+                  <th>Jenis / Pemohon</th>
+                  <th>Disetujui</th>
+                  <th className="text-right">Aksi</th>
                 </tr>
               </thead>
               <tbody>
                 {perluArsip.map((s) => (
-                  <tr
-                    key={s.id}
-                    className="border-b border-slate-100 last:border-0 dark:border-slate-800"
-                  >
-                    <td className="px-4 py-3 font-mono text-xs text-slate-600 dark:text-slate-300">
-                      {s.nomorSurat}
+                  <tr key={s.id}>
+                    <td className="font-mono text-xs">{s.nomorSurat}
                     </td>
-                    <td className="px-4 py-3">
-                      <p className="font-medium text-slate-800 dark:text-slate-200">
-                        {s.permohonan?.jenisSurat?.namaJenis}
+                    <td>
+                      <p className="font-medium">{s.permohonan?.jenisSurat?.namaJenis}
                       </p>
-                      <p className="text-xs text-slate-500">
-                        {s.permohonan?.user?.namaLengkap}
+                      <p className="text-xs text-abu">{s.permohonan?.user?.namaLengkap}
                       </p>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-500">
-                      {formatTanggal(s.tanggalDisetujui)}
+                    <td className="whitespace-nowrap text-abu">{formatTanggal(s.tanggalDisetujui)}
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="text-right">
                       <button
                         type="button"
-                        className="btn-primary !px-2.5 !py-1.5 !text-xs"
+                        className="btn-merah"
                         onClick={() => {
                           setArsipkan(s);
                           setKataKunci("");
@@ -204,23 +195,21 @@ export default function ArsipManager({ awalArsip, awalPerluArsip }: Props) {
       </section>
 
       {/* Pencarian arsip */}
-      <section>
+      <section className="panel">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-semibold text-slate-900 dark:text-slate-100">
-            Arsip Surat
-          </h2>
+          <h2 style={{ marginBottom: 0 }}>Arsip Surat</h2>
           <div className="relative w-full sm:w-80">
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-abu">
               <Ikon nama="cari" size={16} />
             </span>
             <input
-              className="input !pl-9"
+              className="in !pl-9"
               placeholder="Cari kata kunci / nomor / pemohon…"
               value={cari}
               onChange={(e) => cariArsip(e.target.value)}
             />
             {memuatCari ? (
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-abu">
                 <Spinner kecil />
               </span>
             ) : null}
@@ -237,50 +226,43 @@ export default function ArsipManager({ awalArsip, awalPerluArsip }: Props) {
             }
           />
         ) : (
-          <div className="card overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left text-sm">
+          <div className="tb">
+            <table className="min-w-[760px]">
               <thead>
-                <tr className="border-b border-slate-200 text-xs uppercase text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                  <th className="px-4 py-3">Tanggal Arsip</th>
-                  <th className="px-4 py-3">Surat</th>
-                  <th className="px-4 py-3">Kata Kunci</th>
-                  <th className="px-4 py-3 text-right">Aksi</th>
+                <tr>
+                  <th>Tanggal Arsip</th>
+                  <th>Surat</th>
+                  <th>Kata Kunci</th>
+                  <th className="text-right">Aksi</th>
                 </tr>
               </thead>
               <tbody>
                 {arsip.map((a) => (
-                  <tr
-                    key={a.id}
-                    className="border-b border-slate-100 last:border-0 dark:border-slate-800"
-                  >
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-500 dark:text-slate-400">
+                  <tr key={a.id}>
+                    <td className="whitespace-nowrap text-abu">
                       {formatTanggal(a.tanggalArsip)}
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs opacity-75">
                         oleh {a.diarsipkanolehUser?.namaLengkap ?? "—"}
                       </p>
                     </td>
-                    <td className="px-4 py-3">
-                      <p className="font-mono text-xs text-slate-600 dark:text-slate-300">
-                        {a.surat?.nomorSurat ?? "—"}
+                    <td>
+                      <p className="font-mono text-xs text-abu">{a.surat?.nomorSurat ?? "—"}</p>
+                      <p className="text-sm font-medium">{a.surat?.permohonan?.jenisSurat?.namaJenis}
                       </p>
-                      <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
-                        {a.surat?.permohonan?.jenisSurat?.namaJenis}
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        {a.surat?.permohonan?.user?.namaLengkap}
+                      <p className="text-xs text-abu">{a.surat?.permohonan?.user?.namaLengkap}
                       </p>
                     </td>
-                    <td className="px-4 py-3">
-                      <span className="inline-block rounded bg-slate-100 px-2 py-1 text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    <td>
+                      <span className="pill">
                         {a.kataKunci}
                       </span>
                     </td>
-                    <td className="px-4 py-3">
+                    <td>
                       <div className="flex flex-wrap justify-end gap-1.5">
                         {a.surat?.isiSurat ? (
                           <button
                             type="button"
-                            className="btn-secondary !px-2.5 !py-1.5 !text-xs"
+                            className="btn"
                             onClick={() => setPratinjau(a.surat!)}
                           >
                             <Ikon nama="mata" size={14} /> Lihat
@@ -288,14 +270,14 @@ export default function ArsipManager({ awalArsip, awalPerluArsip }: Props) {
                         ) : null}
                         <button
                           type="button"
-                          className="btn-secondary !px-2.5 !py-1.5 !text-xs"
+                          className="btn"
                           onClick={() => unduhFile(a.fileScanArsip)}
                         >
                           <Ikon nama="unduh" size={14} /> Unduh
                         </button>
                         <button
                           type="button"
-                          className="btn-secondary !px-2.5 !py-1.5 !text-xs"
+                          className="btn"
                           onClick={() => {
                             setUbah(a);
                             setKataBaru(a.kataKunci);
@@ -322,31 +304,27 @@ export default function ArsipManager({ awalArsip, awalPerluArsip }: Props) {
       >
         {arsipkan ? (
           <form onSubmit={submitArsip} className="space-y-4" noValidate>
-            <div className="rounded-lg bg-slate-50 px-3 py-2.5 text-sm dark:bg-slate-800">
-              <p className="font-mono text-xs text-slate-500">
-                {arsipkan.nomorSurat}
-              </p>
-              <p className="font-medium text-slate-800 dark:text-slate-200">
-                {arsipkan.permohonan?.jenisSurat?.namaJenis}
-              </p>
-              <p className="text-slate-600 dark:text-slate-300">
+            <div className="rounded-[var(--radius-kecil)] px-3 py-2.5 text-sm" style={{ background: "var(--baris)" }}>
+              <p className="font-mono text-xs text-abu">{arsipkan.nomorSurat}</p>
+              <p className="font-bold">{arsipkan.permohonan?.jenisSurat?.namaJenis}</p>
+              <p className="text-abu">
                 {arsipkan.permohonan?.user?.namaLengkap} —{" "}
                 {arsipkan.permohonan?.perihal}
               </p>
             </div>
             <div>
               <label className="label" htmlFor="kata">
-                Kata Kunci <span className="text-red-500">*</span>
+                Kata Kunci <span style={{ color: "#DC2626" }}>*</span>
               </label>
               <input
                 id="kata"
-                className="input"
+                className="in"
                 placeholder="mis. keterangan aktif budi siswa kelas x"
                 value={kataKunci}
                 onChange={(e) => setKataKunci(e.target.value)}
                 disabled={proses}
               />
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-abu">
                 Pisahkan dengan spasi; digunakan untuk pencarian arsip.
               </p>
             </div>
@@ -359,33 +337,31 @@ export default function ArsipManager({ awalArsip, awalPerluArsip }: Props) {
                 id="scan"
                 type="file"
                 accept=".pdf,.jpg,.jpeg,.png"
-                className="input"
+                className="in file:cursor-pointer"
                 onChange={(e) => pilihFile(e.target.files?.[0] ?? null)}
                 disabled={proses}
               />
               {file ? (
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-abu">
                   Dipilih: {file.name} ({(file.size / 1024 / 1024).toFixed(2)} MB)
                 </p>
               ) : null}
             </div>
 
             {error ? (
-              <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
-                {error}
-              </p>
+              <p className="alert" role="alert">{error}</p>
             ) : null}
 
             <div className="flex justify-end gap-2">
               <button
                 type="button"
-                className="btn-secondary"
+                className="btn"
                 onClick={() => setArsipkan(null)}
                 disabled={proses}
               >
                 Batal
               </button>
-              <button type="submit" className="btn-primary" disabled={proses}>
+              <button type="submit" className="btn-utama" disabled={proses}>
                 {proses ? <Spinner kecil /> : "Simpan ke Arsip"}
               </button>
             </div>
@@ -399,11 +375,11 @@ export default function ArsipManager({ awalArsip, awalPerluArsip }: Props) {
         onClose={() => setUbah(null)}
         title="Ubah Kata Kunci Arsip"
       >
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm text-abu">
           {ubah?.surat?.nomorSurat} — {ubah?.surat?.permohonan?.jenisSurat?.namaJenis}
         </p>
         <input
-          className="input mt-3"
+          className="in mt-3"
           value={kataBaru}
           onChange={(e) => setKataBaru(e.target.value)}
           disabled={proses}
@@ -412,7 +388,7 @@ export default function ArsipManager({ awalArsip, awalPerluArsip }: Props) {
         <div className="mt-4 flex justify-end gap-2">
           <button
             type="button"
-            className="btn-secondary"
+            className="btn"
             onClick={() => setUbah(null)}
             disabled={proses}
           >
@@ -420,7 +396,7 @@ export default function ArsipManager({ awalArsip, awalPerluArsip }: Props) {
           </button>
           <button
             type="button"
-            className="btn-primary"
+            className="btn-utama"
             onClick={simpanKataKunci}
             disabled={proses}
           >

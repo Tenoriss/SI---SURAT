@@ -95,23 +95,23 @@ export default function PersetujuanPanel({ daftar }: { daftar: Surat[] }) {
     <>
       <div className="space-y-3">
         {daftar.map((s) => (
-          <div key={s.id} className="card p-4">
+          <div key={s.id} className="panel !p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-semibold text-slate-900 dark:text-slate-100">
+                  <h3 className="font-bold" style={{ marginBottom: 0 }}>
                     {s.permohonan?.jenisSurat?.namaJenis}
                   </h3>
-                  <span className="font-mono text-xs text-slate-500">
+                  <span className="font-mono text-xs text-abu">
                     {s.permohonan?.jenisSurat?.kodeSurat}
                   </span>
                   <BadgePersetujuan status={s.statusPersetujuan} />
                 </div>
-                <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-300">
+                <p className="mt-0.5 text-sm text-abu">
                   {s.permohonan?.perihal} — {s.permohonan?.user?.namaLengkap} (
                   {s.permohonan?.user?.nomorIdentitas ?? "—"})
                 </p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-abu">
                   Diajukan pemohon {formatTanggal(s.permohonan?.createdAt)} ·
                   konsep dibuat {formatTanggal(s.createdAt)} oleh{" "}
                   {s.createdBy?.namaLengkap ?? "TU"}
@@ -120,21 +120,21 @@ export default function PersetujuanPanel({ daftar }: { daftar: Surat[] }) {
               <div className="flex flex-wrap gap-1.5">
                 <button
                   type="button"
-                  className="btn-secondary !px-2.5 !py-1.5 !text-xs"
+                  className="btn"
                   onClick={() => setPratinjau(s)}
                 >
                   <Ikon nama="mata" size={14} /> Buka Pratinjau
                 </button>
                 <button
                   type="button"
-                  className="btn-success !px-2.5 !py-1.5 !text-xs"
+                  className="btn-hijau"
                   onClick={() => setSetujuDari(s)}
                 >
                   <Ikon nama="centang" size={14} /> Setuju
                 </button>
                 <button
                   type="button"
-                  className="btn-secondary !border-orange-300 !px-2.5 !py-1.5 !text-xs !text-orange-700 hover:!bg-orange-50 dark:!border-orange-800 dark:!text-orange-300 dark:hover:!bg-orange-950"
+                  className="btn"
                   onClick={() => {
                     setRevisiDari(s);
                     setAlasan("");
@@ -163,7 +163,7 @@ export default function PersetujuanPanel({ daftar }: { daftar: Surat[] }) {
             <>
               <button
                 type="button"
-                className="btn-success"
+                className="btn-hijau"
                 onClick={() => {
                   setSetujuDari(pratinjau);
                   setPratinjau(null);
@@ -173,7 +173,7 @@ export default function PersetujuanPanel({ daftar }: { daftar: Surat[] }) {
               </button>
               <button
                 type="button"
-                className="btn-secondary !border-orange-300 !text-orange-700 hover:!bg-orange-50 dark:!border-orange-800 dark:!text-orange-300 dark:hover:!bg-orange-950"
+                className="btn"
                 onClick={() => {
                   setRevisiDari(pratinjau);
                   setAlasan("");
@@ -193,13 +193,13 @@ export default function PersetujuanPanel({ daftar }: { daftar: Surat[] }) {
         onClose={() => setSetujuDari(null)}
         title="Setujui Konsep Surat?"
       >
-        <div className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+        <div className="space-y-2 text-sm text-abu">
           <p>
             Konsep <strong>{setujuDari?.permohonan?.jenisSurat?.namaJenis}</strong>{" "}
             untuk <strong>{setujuDari?.permohonan?.user?.namaLengkap}</strong>{" "}
             akan disetujui.
           </p>
-          <ul className="list-inside list-disc space-y-1 text-slate-500 dark:text-slate-400">
+          <ul className="list-inside list-disc space-y-1 text-abu">
             <li>
               Nomor urut tahun berjalan dihitung otomatis (MAX + 1), format{" "}
               <span className="font-mono">001/kode/SMK-YS/BULAN/TAHUN</span>.
@@ -211,7 +211,7 @@ export default function PersetujuanPanel({ daftar }: { daftar: Surat[] }) {
         <div className="mt-4 flex justify-end gap-2">
           <button
             type="button"
-            className="btn-secondary"
+            className="btn"
             onClick={() => setSetujuDari(null)}
             disabled={proses}
           >
@@ -219,7 +219,7 @@ export default function PersetujuanPanel({ daftar }: { daftar: Surat[] }) {
           </button>
           <button
             type="button"
-            className="btn-success"
+            className="btn-hijau"
             onClick={() => setujuDari && setujui(setujuDari)}
             disabled={proses}
           >
@@ -235,13 +235,13 @@ export default function PersetujuanPanel({ daftar }: { daftar: Surat[] }) {
         title="Minta Revisi Konsep"
         lebar="lg"
       >
-        <p className="text-sm text-slate-600 dark:text-slate-300">
+        <p className="text-sm text-abu">
           Konsep <strong>{revisiDari?.permohonan?.jenisSurat?.namaJenis}</strong>{" "}
           akan dikembalikan ke Tata Usaha. <strong>Catatan revisi wajib diisi</strong>{" "}
           dan akan ditampilkan kepada TU.
         </p>
         <textarea
-          className="input mt-3 min-h-[120px]"
+          className="in mt-3"
           placeholder="Tuliskan catatan revisi, mis. Perbaiki format kop surat dan tanggal…"
           value={alasan}
           onChange={(e) => setAlasan(e.target.value)}
@@ -250,7 +250,7 @@ export default function PersetujuanPanel({ daftar }: { daftar: Surat[] }) {
         <div className="mt-4 flex justify-end gap-2">
           <button
             type="button"
-            className="btn-secondary"
+            className="btn"
             onClick={() => setRevisiDari(null)}
             disabled={proses}
           >
@@ -258,7 +258,7 @@ export default function PersetujuanPanel({ daftar }: { daftar: Surat[] }) {
           </button>
           <button
             type="button"
-            className="btn-primary"
+            className="btn-utama"
             onClick={mintaRevisi}
             disabled={proses}
           >

@@ -13,6 +13,21 @@ const LABEL_MODE: Record<string, string> = {
   demo: "Mode demo (data in-memory)",
 };
 
+const LANGKAH = [
+  {
+    judul: "Ekspor data",
+    isi: "Unduh salinan seluruh data dalam format JSON.",
+  },
+  {
+    judul: "Simpan salinan",
+    isi: "Simpan file backup di penyimpanan eksternal yang aman.",
+  },
+  {
+    judul: "Periksa kembali",
+    isi: "Pastikan file backup dapat diunduh dan dibuka kembali.",
+  },
+];
+
 export default function BackupPanel({
   awalRiwayat,
   mode,
@@ -68,48 +83,71 @@ export default function BackupPanel({
   }
 
   return (
-    <div className="space-y-6">
-      {/* Kartu aksi ekspor */}
-      <div className="card flex flex-wrap items-center justify-between gap-4 p-5">
-        <div>
-          <h2 className="font-semibold text-slate-900 dark:text-slate-100">
-            Ekspor Seluruh Data (.json)
-          </h2>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Berisi data User, Jenis Surat, Permohonan, Surat, Arsip, dan Riwayat
-            Backup (password disembunyikan).
+    <div>
+      {/* Ekspor + langkah backup */}
+      <div className="grid2 rata">
+        <div className="panel">
+          <h3>Ekspor seluruh data (.json)</h3>
+          <p className="mt2">
+            Berisi data User, Jenis Surat, Permohonan, Surat, Arsip, dan
+            Riwayat Backup (password disembunyikan).
           </p>
-          <p className="mt-1 text-xs text-slate-400">
-            Sumber data: <span className="font-medium">{LABEL_MODE[mode] ?? mode}</span>
+          <div className="backup-steps">
+            {LANGKAH.map((l, i) => (
+              <div key={l.judul} className="backup-step">
+                <span className="backup-no">{i + 1}</span>
+                <div>
+                  <strong>{l.judul}</strong>
+                  <p>{l.isi}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="btn-utama mt-4"
+            onClick={ekspor}
+            disabled={proses}
+          >
+            {proses ? (
+              <>
+                <Spinner kecil /> Menyiapkan…
+              </>
+            ) : (
+              <>
+                <Ikon nama="unduh" size={16} /> Unduh Backup JSON
+              </>
+            )}
+          </button>
+        </div>
+
+        <div className="panel">
+          <h3>Sumber data aktif</h3>
+          <div
+            className="rounded-[var(--radius-kecil)] px-4 py-3 text-sm"
+            style={{ background: "var(--emas-muda)", color: "var(--th-ink)" }}
+          >
+            <b>{LABEL_MODE[mode] ?? mode}</b>
+          </div>
+          <p className="mt2">
+            Backup mencakup seluruh tabel aplikasi. File JSON aman disimpan
+            di luar server sekolah (flashdisk, cloud, atau cetak arsip
+            berkala).
+          </p>
+          <p className="cnt">
+            Log backup tercatat otomatis setiap kali ekspor berhasil
+            dilakukan.
           </p>
         </div>
-        <button
-          type="button"
-          className="btn-primary"
-          onClick={ekspor}
-          disabled={proses}
-        >
-          {proses ? (
-            <>
-              <Spinner kecil /> Menyiapkan…
-            </>
-          ) : (
-            <>
-              <Ikon nama="unduh" size={16} /> Unduh Backup JSON
-            </>
-          )}
-        </button>
       </div>
 
       {/* Log riwayat */}
-      <div>
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-semibold text-slate-900 dark:text-slate-100">
-            Log Riwayat Backup
-          </h2>
+      <div className="panel">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h3 style={{ marginBottom: 0 }}>Log riwayat backup</h3>
           <button
             type="button"
-            className="btn-secondary !py-1.5 !text-xs"
+            className="btn"
             onClick={refreshLog}
             disabled={proses}
           >
@@ -123,44 +161,37 @@ export default function BackupPanel({
             pesan="Belum ada ekspor yang pernah dilakukan. Klik Unduh Backup JSON untuk memulai."
           />
         ) : (
-          <div className="card overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-sm">
+          <div className="tb">
+            <table className="min-w-[640px]">
               <thead>
-                <tr className="border-b border-slate-200 text-xs uppercase text-slate-500 dark:border-slate-700 dark:text-slate-400">
-                  <th className="px-4 py-3">Nama File</th>
-                  <th className="px-4 py-3">Ukuran</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Dibuat Oleh</th>
-                  <th className="px-4 py-3">Waktu</th>
+                <tr>
+                  <th>Nama File</th>
+                  <th>Ukuran</th>
+                  <th>Status</th>
+                  <th>Dibuat Oleh</th>
+                  <th>Waktu</th>
                 </tr>
               </thead>
               <tbody>
                 {riwayat.map((r) => (
-                  <tr
-                    key={r.id}
-                    className="border-b border-slate-100 last:border-0 dark:border-slate-800"
-                  >
-                    <td className="px-4 py-3 font-mono text-xs text-slate-700 dark:text-slate-200">
-                      {r.namaFileBackup}
-                    </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-500">
+                  <tr key={r.id}>
+                    <td className="font-mono text-xs">{r.namaFileBackup}</td>
+                    <td className="whitespace-nowrap text-abu">
                       {formatUkuranFile(r.ukuranFile)}
                     </td>
-                    <td className="px-4 py-3">
+                    <td>
                       <span
-                        className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                          r.status === "BERHASIL"
-                            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"
-                            : "bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300"
+                        className={`pill ${
+                          r.status === "BERHASIL" ? "pill-ok" : "pill-no"
                         }`}
                       >
                         {r.status}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
+                    <td className="text-abu">
                       {r.dibuatolehUser?.namaLengkap ?? "—"}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-500">
+                    <td className="whitespace-nowrap text-abu">
                       {formatTanggalWaktu(r.createdAt)}
                     </td>
                   </tr>

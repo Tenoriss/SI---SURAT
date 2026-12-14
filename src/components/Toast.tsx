@@ -28,19 +28,15 @@ export function useToast(): ToastApi {
 }
 
 const WARNA: Record<TipeToast, string> = {
-  sukses:
-    "border-emerald-500/40 bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200",
-  error:
-    "border-red-500/40 bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-200",
-  info: "border-sky-500/40 bg-sky-50 text-sky-800 dark:bg-sky-950 dark:text-sky-200",
+  sukses: "toast-sukses",
+  error: "toast-error",
+  info: "",
 };
 
-const IKON: Record<TipeToast, string> = {
-  sukses: "✓",
-  error: "!",
-  info: "i",
-};
-
+/**
+ * Notifikasi mengikuti referensi: pill gelap di tengah bawah layar
+ * (sukses hijau, gagal merah).
+ */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<ToastItem[]>([]);
   const nextId = useRef(1);
@@ -50,7 +46,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     setItems((prev) => [...prev, { id, pesan, tipe }]);
     setTimeout(() => {
       setItems((prev) => prev.filter((t) => t.id !== id));
-    }, 4500);
+    }, 2500);
   }, []);
 
   return (
@@ -58,27 +54,15 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed right-4 top-4 z-[100] flex w-[min(24rem,calc(100vw-2rem))] flex-col gap-2"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-[100] flex flex-col items-center gap-2 pb-0"
       >
         {items.map((t) => (
           <div
             key={t.id}
-            className={`pointer-events-auto flex items-start gap-3 rounded-lg border px-4 py-3 text-sm shadow-lg backdrop-blur ${WARNA[t.tipe]}`}
+            className={`toast pointer-events-auto ${WARNA[t.tipe]}`}
+            role="status"
           >
-            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-current/10 text-xs font-bold">
-              {IKON[t.tipe]}
-            </span>
-            <span className="flex-1">{t.pesan}</span>
-            <button
-              type="button"
-              aria-label="Tutup notifikasi"
-              className="opacity-60 hover:opacity-100"
-              onClick={() =>
-                setItems((prev) => prev.filter((x) => x.id !== t.id))
-              }
-            >
-              ✕
-            </button>
+            {t.pesan}
           </div>
         ))}
       </div>

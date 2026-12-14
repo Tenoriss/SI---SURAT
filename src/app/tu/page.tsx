@@ -1,16 +1,21 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Ikon } from "@/components/AppShell";
-import { BadgePermohonan, BadgePersetujuan, EmptyState, Judul, StatCard } from "@/components/ui";
+import { BadgePermohonan, BadgePersetujuan, EmptyState, StatCard } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
-import {
-  listAllPermohonan,
-  listAllSurat,
-  listArsip,
-} from "@/lib/db";
+import { listAllPermohonan, listAllSurat, listArsip } from "@/lib/db";
 import { formatTanggal } from "@/lib/format";
 
 export const metadata = { title: "Dashboard TU" };
+
+const ALUR = [
+  "Pemohon mengajukan permohonan",
+  "TU menerima dan membuat konsep",
+  "Kepala Sekolah menyetujui konsep",
+  "TU mencetak, Kepala Sekolah menandatangani, TU menstempel",
+  "TU scan dan menyimpan ke arsip",
+  "Surat asli diberikan, salinan digital bisa diunduh",
+];
 
 export default async function DashboardTU() {
   const user = await getCurrentUser();
@@ -25,135 +30,140 @@ export default async function DashboardTU() {
   const masuk = permohonan.filter((p) => p.status === "MENUNGGU_VERIFIKASI");
   const perluRevisi = surat.filter((s) => s.statusPersetujuan === "REVISI");
   const terbit = surat.filter((s) => s.statusPersetujuan === "DISETUJUI");
-  const menungguVerif = masuk.slice(0, 5);
+  const aktivitas = permohonan.slice(0, 5);
 
   return (
     <div>
-      <Judul
-        teks={`Dashboard Tata Usaha`}
-        deskripsi={`Selamat bertugas, ${user.namaLengkap}. Berikut ringkasan persuratan hari ini.`}
-        aksi={
-          <>
-            <Link href="/tu/permohonan" className="btn-primary">
-              Permohonan Masuk
-            </Link>
-            <Link href="/tu/konsep" className="btn-secondary">
-              Konsep Surat
-            </Link>
-          </>
-        }
-      />
+      {/* Hero */}
+      <div className="hero">
+        <h2>Kelola pengajuan dan surat sekolah</h2>
+        <p>
+          Terima permohonan, buat konsep surat, teruskan untuk pemeriksaan
+          Kepala Sekolah, lalu arsipkan surat yang sudah selesai.
+        </p>
+        <div className="hero-aksi">
+          <Link href="/tu/permohonan" className="btn-emas">
+            <Ikon nama="dokumen" size={16} /> Permohonan masuk
+          </Link>
+          <Link href="/tu/konsep" className="btn-emas">
+            <Ikon nama="pensil" size={16} /> Buat konsep surat
+          </Link>
+          <Link href="/tu/backup" className="btn-emas">
+            <Ikon nama="db" size={16} /> Backup arsip
+          </Link>
+        </div>
+      </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Kartu statistik */}
+      <div className="cards">
         <StatCard
-          label="Permohonan Menunggu"
+          label="Permohonan Masuk"
           nilai={masuk.length}
-          warna="amber"
-          ikon={<Ikon nama="jam" size={20} />}
-          sub="perlu verifikasi"
+          sub="Menunggu verifikasi"
+          ikon={<Ikon nama="dokumen" size={22} />}
         />
         <StatCard
           label="Konsep Perlu Revisi"
           nilai={perluRevisi.length}
-          warna="red"
-          ikon={<Ikon nama="pensil" size={20} />}
-          sub="dikembalikan Kepsek"
+          sub="Dikembalikan Kepsek"
+          ikon={<Ikon nama="pensil" size={22} />}
         />
         <StatCard
           label="Surat Terbit"
           nilai={terbit.length}
-          warna="emerald"
-          ikon={<Ikon nama="centang" size={20} />}
-          sub="disetujui Kepsek"
+          sub="Disetujui Kepsek"
+          ikon={<Ikon nama="centang" size={22} />}
         />
         <StatCard
           label="Total Arsip"
           nilai={arsip.length}
-          warna="blue"
-          ikon={<Ikon nama="arsip" size={20} />}
-          sub="dokumen tersimpan"
+          sub="Dokumen tersimpan"
+          ikon={<Ikon nama="arsip" size={22} />}
         />
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* Menunggu verifikasi */}
-        <div className="lg:col-span-2">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-semibold text-slate-900 dark:text-slate-100">
-              Menunggu Verifikasi
-            </h2>
-            <Link
-              href="/tu/permohonan"
-              className="text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400"
-            >
-              Semua permohonan →
-            </Link>
+      {/* Alur + aktivitas */}
+      <div className="grid2 rata">
+        <div className="panel">
+          <h3>Alur layanan surat</h3>
+          <div className="status-flow alur">
+            {ALUR.map((t, i) => (
+              <div className="step" key={i}>
+                <span className="no">{i + 1}</span>
+                <span>{t}</span>
+              </div>
+            ))}
           </div>
-          {menungguVerif.length === 0 ? (
-            <EmptyState
-              judul="Tidak ada antrean"
-              pesan="Semua permohonan sudah diverifikasi."
-            />
-          ) : (
-            <div className="card divide-y divide-slate-100 dark:divide-slate-800">
-              {menungguVerif.map((p) => (
-                <div
-                  key={p.id}
-                  className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
-                >
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-200">
-                      {p.perihal}
-                    </p>
-                    <p className="truncate text-xs text-slate-500">
-                      {p.user?.namaLengkap} · {p.jenisSurat?.namaJenis} ·{" "}
-                      {formatTanggal(p.createdAt)}
-                    </p>
-                  </div>
-                  <BadgePermohonan status={p.status} />
-                </div>
-              ))}
-            </div>
-          )}
         </div>
 
-        {/* Konsep terbaru */}
-        <div>
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-semibold text-slate-900 dark:text-slate-100">
-              Konsep Surat Terbaru
-            </h2>
-            <Link
-              href="/tu/konsep"
-              className="text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400"
-            >
-              Kelola →
+        <div className="panel">
+          <h3>Permohonan terbaru</h3>
+          {aktivitas.length === 0 ? (
+            <EmptyState judul="Belum ada permohonan" pesan="Antrean kosong." />
+          ) : (
+            <ul className="log">
+              {aktivitas.map((p) => (
+                <li key={p.id}>
+                  <div className="min-w-0">
+                    <b className="block truncate">{p.perihal}</b>
+                    <small className="mt-0.5 block" style={{ color: "var(--abu)" }}>
+                      {p.user?.namaLengkap} · {formatTanggal(p.createdAt)} ·{" "}
+                      <BadgePermohonan status={p.status} />
+                    </small>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link href="/tu/permohonan" className="btn">
+              Verifikasi permohonan
+            </Link>
+            <Link href="/tu/konsep" className="btn">
+              Konsep surat
             </Link>
           </div>
-          {surat.length === 0 ? (
-            <EmptyState
-              judul="Belum ada konsep"
-              pesan="Buat konsep dari permohonan yang sudah diverifikasi."
-            />
-          ) : (
-            <div className="card divide-y divide-slate-100 dark:divide-slate-800">
-              {surat.slice(0, 5).map((s) => (
-                <div key={s.id} className="px-4 py-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-200">
-                      {s.permohonan?.jenisSurat?.namaJenis ?? "Konsep"}
-                    </p>
-                    <BadgePersetujuan status={s.statusPersetujuan} />
-                  </div>
-                  <p className="mt-0.5 truncate font-mono text-xs text-slate-500">
-                    {s.nomorSurat ?? "belum bernomor"}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
       </div>
+
+      {/* Konsep terbaru */}
+      {surat.length > 0 ? (
+        <div className="panel">
+          <h3>Konsep surat terbaru</h3>
+          <div className="tb">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jenis Surat</th>
+                  <th>Pemohon</th>
+                  <th>Nomor</th>
+                  <th>Status</th>
+                  <th>Dibuat</th>
+                </tr>
+              </thead>
+              <tbody>
+                {surat.slice(0, 5).map((s) => (
+                  <tr key={s.id}>
+                    <td className="font-medium">
+                      {s.permohonan?.jenisSurat?.namaJenis ?? "Konsep"}
+                    </td>
+                    <td className="text-abu">
+                      {s.permohonan?.user?.namaLengkap ?? "—"}
+                    </td>
+                    <td className="font-mono text-xs">
+                      {s.nomorSurat ?? "belum bernomor"}
+                    </td>
+                    <td>
+                      <BadgePersetujuan status={s.statusPersetujuan} />
+                    </td>
+                    <td className="text-abu">{formatTanggal(s.createdAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -75,31 +75,29 @@ export const LABEL_STATUS_PERSETUJUAN: Record<StatusPersetujuan, string> = {
   DISETUJUI: "Disetujui",
 };
 
-/** Warna badge status permohonan (kelas Tailwind) */
-export function warnaStatusPermohonan(s: StatusPermohonan): string {
+/** Kelas pill status permohonan (gaya referensi: ok/no/wait) */
+export function kelasPillPermohonan(s: StatusPermohonan): string {
   switch (s) {
-    case "MENUNGGU_VERIFIKASI":
-      return "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300";
-    case "DITOLAK":
-      return "bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300";
-    case "DIPROSES_TU":
-      return "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300";
     case "SELESAI":
-      return "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300";
+      return "pill-ok";
+    case "DITOLAK":
+      return "pill-no";
+    case "MENUNGGU_VERIFIKASI":
+    case "DIPROSES_TU":
+      return "pill-wait";
   }
 }
 
-/** Warna badge status persetujuan surat */
-export function warnaStatusPersetujuan(s: StatusPersetujuan): string {
+/** Kelas pill status persetujuan surat */
+export function kelasPillPersetujuan(s: StatusPersetujuan): string {
   switch (s) {
-    case "DRAFT":
-      return "bg-slate-100 text-slate-700 dark:bg-slate-700/50 dark:text-slate-300";
-    case "MENUNGGU_KEPSEK":
-      return "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300";
-    case "REVISI":
-      return "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300";
     case "DISETUJUI":
-      return "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300";
+      return "pill-ok";
+    case "REVISI":
+      return "pill-no";
+    case "DRAFT":
+    case "MENUNGGU_KEPSEK":
+      return "pill-wait";
   }
 }
 
