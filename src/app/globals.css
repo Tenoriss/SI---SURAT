@@ -1418,3 +1418,26 @@ main {
   object-fit: contain;
   display: block;
 }
+
+/* ─── Skeleton loading (navigasi terasa instan) ───────────────────────── */
+.skel {
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--baris) 25%,
+    var(--garis) 50%,
+    var(--baris) 75%
+  );
+  background-size: 200% 100%;
+  animation: skel-geser 1.2s linear infinite;
+}
+@keyframes skel-geser {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel {
+    animation: none;
+  }
+}

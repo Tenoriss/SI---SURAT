@@ -91,12 +91,12 @@ async function sbPermohonanWithRelations(
   rows: Permohonan[]
 ): Promise<Permohonan[]> {
   if (rows.length === 0) return rows;
-  const users = await sbMap<User>("User", rows.map((r) => r.userId));
-  const jenis = await sbMap<JenisSurat>(
-    "JenisSurat",
-    rows.map((r) => r.jenisSuratId)
-  );
-  const surats = await sbMap<Surat>("Surat", rows.map((r) => r.id));
+  // Paralel: ketiga relasi tidak saling bergantung → 1 round-trip gelombang
+  const [users, jenis, surats] = await Promise.all([
+    sbMap<User>("User", rows.map((r) => r.userId)),
+    sbMap<JenisSurat>("JenisSurat", rows.map((r) => r.jenisSuratId)),
+    sbMap<Surat>("Surat", rows.map((r) => r.id)),
+  ]);
   return rows.map((r) => ({
     ...r,
     user: users.get(r.userId),
@@ -107,19 +107,20 @@ async function sbPermohonanWithRelations(
 
 async function sbSuratWithRelations(rows: Surat[]): Promise<Surat[]> {
   if (rows.length === 0) return rows;
-  const perms = await sbMap<Permohonan>(
-    "Permohonan",
-    rows.map((r) => r.permohonanId)
-  );
-  const users = await sbMap<User>("User", [
-    ...rows.map((r) => r.createdById),
-    ...rows.map((r) => r.approvedById ?? ""),
+  // Gelombang 1: perms, users, arsip independen → paralel
+  const [perms, users, arsip] = await Promise.all([
+    sbMap<Permohonan>("Permohonan", rows.map((r) => r.permohonanId)),
+    sbMap<User>("User", [
+      ...rows.map((r) => r.createdById),
+      ...rows.map((r) => r.approvedById ?? ""),
+    ]),
+    sbMap<ArsipSurat>("ArsipSurat", rows.map((r) => r.id)),
   ]);
+  // Gelombang 2: jenis butuh jenisSuratId dari perms
   const jenis = await sbMap<JenisSurat>(
     "JenisSurat",
     [...perms.values()].map((p) => p.jenisSuratId)
   );
-  const arsip = await sbMap<ArsipSurat>("ArsipSurat", rows.map((r) => r.id));
   return rows.map((r) => {
     const p = perms.get(r.permohonanId);
     return {
@@ -140,19 +141,25 @@ async function sbSuratWithRelations(rows: Surat[]): Promise<Surat[]> {
 
 async function sbArsipWithRelations(rows: ArsipSurat[]): Promise<ArsipSurat[]> {
   if (rows.length === 0) return rows;
-  const surats = await sbMap<Surat>("Surat", rows.map((r) => r.suratId));
+  // Gelombang 1: surat + pengarsip (independen)
+  const [surats, pengarsip] = await Promise.all([
+    sbMap<Surat>("Surat", rows.map((r) => r.suratId)),
+    sbMap<User>("User", rows.map((r) => r.diarsipkanoleh)),
+  ]);
+  // Gelombang 2: permohonan (butuh surat)
   const perms = await sbMap<Permohonan>(
     "Permohonan",
     [...surats.values()].map((s) => s.permohonanId)
   );
-  const users = await sbMap<User>("User", [
-    ...rows.map((r) => r.diarsipkanoleh),
-    ...[...perms.values()].map((p) => p.userId),
+  // Gelombang 3: jenis + pemohon (butuh permohonan)
+  const [jenis, pemohon] = await Promise.all([
+    sbMap<JenisSurat>(
+      "JenisSurat",
+      [...perms.values()].map((p) => p.jenisSuratId)
+    ),
+    sbMap<User>("User", [...perms.values()].map((p) => p.userId)),
   ]);
-  const jenis = await sbMap<JenisSurat>(
-    "JenisSurat",
-    [...perms.values()].map((p) => p.jenisSuratId)
-  );
+  const users = new Map<string, User>([...pengarsip, ...pemohon]);
   return rows.map((r) => {
     const s = surats.get(r.suratId);
     const p = s ? perms.get(s.permohonanId) : undefined;
