@@ -27,7 +27,7 @@ dan backup data.
   arsip, ekspor backup `.json` + log `RiwayatBackup`.
 - **KEPSEK (`/kepsek`)** — dashboard, persetujuan konsep: **Setuju** (transaksi
   `prisma.$transaction` → `MAX(nomorUrut)+1` tahun berjalan → nomor resmi
-  `{001}/{kodeSurat}/SMK-YS/{BULAN_ROMAWI}/{TAHUN}` → Surat `DISETUJUI` +
+  `{001}/{kodeSurat}/SD-KRP/{BULAN_ROMAWI}/{TAHUN}` → Surat `DISETUJUI` +
   Permohonan `SELESAI`) atau **Minta Revisi** (catatan wajib), pencarian arsip
   read-only.
 

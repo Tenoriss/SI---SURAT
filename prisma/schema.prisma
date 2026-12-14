@@ -89,7 +89,7 @@ model Surat {
   permohonanId        String            @unique
   permohonan          Permohonan        @relation(fields: [permohonanId], references: [id])
   nomorUrut           Int?
-  nomorSurat          String?           @unique // format: 001/421.3/SMK-YS/XII/2026
+  nomorSurat          String?           @unique // format: 001/421.3/SD-KRP/XII/2026
   isiSurat            String            @db.Text
   statusPersetujuan   StatusPersetujuan @default(DRAFT)
   catatanRevisi       String?

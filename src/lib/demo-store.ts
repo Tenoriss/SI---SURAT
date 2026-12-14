@@ -217,7 +217,7 @@ Kepala Sekolah,
     id: "s-3",
     permohonanId: "p-3",
     nomorUrut: 1,
-    nomorSurat: "001/422.2/SMK-YS/XII/2026",
+    nomorSurat: "001/422.2/SD-KRP/XII/2026",
     isiSurat: `SURAT KETERANGAN PINDAH SEKOLAH
 
 Yang bertanda tangan di bawah ini, Kepala SD Karitas Purwokerto, menerangkan bahwa:

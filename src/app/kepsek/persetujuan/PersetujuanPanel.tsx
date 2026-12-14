@@ -202,7 +202,7 @@ export default function PersetujuanPanel({ daftar }: { daftar: Surat[] }) {
           <ul className="list-inside list-disc space-y-1 text-abu">
             <li>
               Nomor urut tahun berjalan dihitung otomatis (MAX + 1), format{" "}
-              <span className="font-mono">001/kode/SMK-YS/BULAN/TAHUN</span>.
+              <span className="font-mono">001/kode/SD-KRP/BULAN/TAHUN</span>.
             </li>
             <li>Status surat menjadi DISETUJUI (terbit).</li>
             <li>Status permohonan pemohon menjadi SELESAI.</li>

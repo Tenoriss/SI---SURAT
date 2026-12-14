@@ -1,6 +1,6 @@
 // ─── Generator nomor surat otomatis ────────────────────────────────────────
-// Pola resmi: {001}/{kodeSurat}/SMK-YS/{BULAN_ROMAWI}/{TAHUN}
-// Contoh: 001/421.3/SMK-YS/XII/2026
+// Pola resmi: {001}/{kodeSurat}/SD-KRP/{BULAN_ROMAWI}/{TAHUN}
+// Contoh: 001/421.3/SD-KRP/XII/2026
 
 const ROMAWI = [
   "I",
@@ -24,7 +24,7 @@ export function bulanRomawi(date: Date): string {
 
 /** Kode sekolah untuk penomoran (dapat diatur via NEXT_PUBLIC_SCHOOL_CODE) */
 export function schoolCode(): string {
-  return process.env.NEXT_PUBLIC_SCHOOL_CODE || "SMK-YS";
+  return process.env.NEXT_PUBLIC_SCHOOL_CODE || "SD-KRP";
 }
 
 /**

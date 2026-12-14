@@ -20,7 +20,7 @@ export default async function HalamanPersetujuan() {
       />
       <InfoBar>
         Persetujuan menjalankan penomoran otomatis{" "}
-        <span className="font-mono">001/kode/SMK-YS/BULAN/TAHUN</span> dan
+        <span className="font-mono">001/kode/SD-KRP/BULAN/TAHUN</span> dan
         merilis surat ke pemohon. Minta revisi membutuhkan catatan wajib
         yang dikembalikan ke Tata Usaha.
       </InfoBar>

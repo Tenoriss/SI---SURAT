@@ -9,7 +9,7 @@ import { getMode } from "@/lib/db";
  * Body:
  *   { suratId, action: "approve" }
  *     → transaksi: MAX(nomorUrut)+1 tahun berjalan → format nomor resmi
- *       {001}/{kodeSurat}/SMK-YS/{BULAN_ROMAWI}/{TAHUN} → Surat DISETUJUI
+ *       {001}/{kodeSurat}/SD-KRP/{BULAN_ROMAWI}/{TAHUN} → Surat DISETUJUI
  *       → Permohonan SELESAI
  *   { suratId, action: "revise", catatanRevisi: string }
  *     → Surat REVISI + catatanRevisi wajib

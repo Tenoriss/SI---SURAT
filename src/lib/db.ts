@@ -732,7 +732,7 @@ export async function deleteSurat(id: string): Promise<void> {
 /**
  * Persetujuan Kepsek (transaksional):
  *  1. Hitung nomor urut terakhir tahun berjalan → +1
- *  2. Format nomor surat resmi {001}/{kodeSurat}/SMK-YS/{ROMawi}/{TAHUN}
+ *  2. Format nomor surat resmi {001}/{kodeSurat}/SD-KRP/{ROMawi}/{TAHUN}
  *  3. Surat → DISETUJUI (+ tanggalDisetujui, approvedById)
  *  4. Permohonan → SELESAI
  */
